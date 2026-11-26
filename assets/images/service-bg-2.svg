@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500">
+      <defs>
+        <style>
+          @keyframes pyrFloat1 { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-20px) scale(1.03); } }
+          @keyframes pyrFloat2 { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-32px) scale(1.05); } }
+          @keyframes pyrFloat3 { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-45px) scale(1.08); } }
+          .pf1 { animation: pyrFloat1 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+          .pf2 { animation: pyrFloat2 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+          .pf3 { animation: pyrFloat3 3.0s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+        </style>
+        <linearGradient id="pyrG" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stop-color="#3c4670" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#8b96cc" stop-opacity="0.88"/>
+        </linearGradient>
+      </defs>
+      <rect width="700" height="500" fill="#000000"/>
+      <polygon points="380,30 80,500 680,500" fill="url(#pyrG)" opacity="0.4" stroke="#ffffff" stroke-opacity="0.16" class="pf1"/>
+      <polygon points="380,115 145,500 615,500" fill="url(#pyrG)" opacity="0.55" stroke="#ffffff" stroke-opacity="0.22" class="pf2"/>
+      <polygon points="380,200 210,500 550,500" fill="url(#pyrG)" opacity="0.72" stroke="#ffffff" stroke-opacity="0.28" class="pf3"/>
+      <polygon points="380,285 275,500 485,500" fill="url(#pyrG)" opacity="0.92" stroke="#ffffff" stroke-opacity="0.38" class="pf2"/>
+    </svg>

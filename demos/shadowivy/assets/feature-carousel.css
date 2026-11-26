@@ -1,0 +1,2 @@
+.feature-carousel{display:flex!important;flex-direction:column;gap:.75rem}.feature-carousel--header{display:flex;align-items:flex-end;justify-content:space-between}.feature-carousel--heading{display:flex;flex-direction:column;gap:.75rem}.feature-carousel--nav{display:none;align-items:center;gap:1rem}@media(min-width:768px){.feature-carousel{gap:2rem}.feature-carousel--nav{display:flex}}
+/*# sourceMappingURL=/cdn/shop/t/3/assets/feature-carousel.css.map?v=23281483683420606701726501485 */

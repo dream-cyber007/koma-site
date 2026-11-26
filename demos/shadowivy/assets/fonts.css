@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'DM Mono';
+  src: url('dm-mono-medium.eot');
+  src: url('dm-mono-medium.eot?#iefix') format('embedded-opentype'),
+      url('dm-mono-medium.woff2') format('woff2'),
+      url('dm-mono-medium.woff') format('woff'),
+      url('dm-mono-medium.ttf') format('truetype'),
+      url('dm-mono-medium.svg#dmMonoMedium') format('svg');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

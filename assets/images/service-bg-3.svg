@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500">
+      <defs>
+        <style>
+          @keyframes ringPulse1 { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.08); opacity: 1; } }
+          @keyframes ringPulse2 { 0%, 100% { transform: scale(1.06); opacity: 0.7; } 50% { transform: scale(0.94); opacity: 0.95; } }
+          @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+          .rp1 { animation: ringPulse1 3.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+          .rp2 { animation: ringPulse2 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+          .sr { animation: spinRing 16s linear infinite; transform-box: fill-box; transform-origin: center; }
+        </style>
+        <radialGradient id="orbG" cx="0.65" cy="0.85" r="0.75">
+          <stop offset="0%" stop-color="#7a98d0" stop-opacity="0.88"/>
+          <stop offset="55%" stop-color="#2b3d5e" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="700" height="500" fill="#000000"/>
+      <circle cx="460" cy="420" r="370" fill="url(#orbG)" stroke="#ffffff" stroke-opacity="0.16" class="rp1"/>
+      <circle cx="460" cy="420" r="280" fill="url(#orbG)" stroke="#ffffff" stroke-opacity="0.22" class="rp2"/>
+      <circle cx="460" cy="420" r="195" fill="url(#orbG)" stroke="#ffffff" stroke-opacity="0.32" stroke-dasharray="28 14" class="sr"/>
+      <circle cx="460" cy="420" r="110" fill="url(#orbG)" stroke="#ffffff" stroke-opacity="0.45" class="rp1"/>
+    </svg>

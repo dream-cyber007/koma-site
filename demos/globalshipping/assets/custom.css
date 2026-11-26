@@ -1,0 +1,119 @@
+/* 1. Adjust header logo widths for LOBAL and HIPPING */
+@media screen and (min-width: 992px) {
+  .header-logo-char-full {
+    width: 7.901rem !important;
+  }
+  .header-logo-char-full.is-last {
+    width: 9.136rem !important;
+  }
+}
+
+/* 2. Hide all buttons to external resources, social links, portals, cart, and forms */
+.awwwards-badge,
+.w-commerce-commercecartwrapper,
+.header-cart-btn,
+.w-commerce-commercecartcontainerwrapper,
+.w-commerce-commercecartform,
+.header-btn,
+.header-dropdown-bot-social,
+.header-linkedin-item,
+.related-news-link,
+.home-hero-btn,
+.home-intro-btn,
+.home-service-btn,
+.home-service-btn-wrap,
+.home-ins-action,
+.home-faq-sub-link,
+.cta-btn-wrap,
+.cta-link,
+.footer-socials,
+.cky-banner-element,
+.cky-consent-container,
+.footer-legal-payment {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Hide external "Direction on Google" button in footer */
+.footer-main .footer-link:has(.hover-line),
+.footer-main .link-ic-wrap {
+  display: none !important;
+}
+
+/* Make remaining links non-navigable visually while keeping layout intact */
+a[href="#"] {
+  cursor: default !important;
+}
+
+/* 3. Full-screen-width semi-transparent moving "Пример" watermark */
+#primer-watermark {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  transform: translateY(-50%);
+  z-index: 2147483640;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#primer-watermark-track {
+  width: 100vw;
+  will-change: transform;
+}
+
+.primer-watermark-svg {
+  width: 98vw;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.primer-watermark-text {
+  font-family: "BT Steinhart", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 195px;
+  letter-spacing: 0.06em;
+  fill: rgba(140, 150, 165, 0.16);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.5px;
+  paint-order: stroke fill;
+  text-transform: uppercase;
+}
+
+/* 4. KOMA company footer credit & logo */
+.footer-gb-copyright {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 2.4rem !important;
+}
+
+.koma-footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.4rem;
+}
+
+.koma-footer-credit-mb {
+  margin-top: 1.2rem;
+}
+
+.koma-footer-logo {
+  height: 2.8rem;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}

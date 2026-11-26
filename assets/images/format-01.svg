@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+      <defs>
+        <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d8c7ff"/>
+          <stop offset="100%" stop-color="#b89eff"/>
+        </linearGradient>
+        <filter id="fsh" x="-15%" y="-15%" width="130%" height="135%">
+          <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#111215" flood-opacity="0.18"/>
+        </filter>
+      </defs>
+      <rect width="900" height="900" fill="url(#fbg)"/>
+      <g transform="translate(110, 140)" filter="url(#fsh)">
+        <rect width="680" height="480" rx="34" fill="#ffffff" fill-opacity="0.88" stroke="#ffffff" stroke-width="3"/>
+        <circle cx="46" cy="42" r="9" fill="#ff5f56"/>
+        <circle cx="74" cy="42" r="9" fill="#ffbd2e"/>
+        <circle cx="102" cy="42" r="9" fill="#27c93f"/>
+        <rect x="46" y="88" width="270" height="220" rx="24" fill="#6c47ff" fill-opacity="0.15" stroke="#6c47ff" stroke-opacity="0.35" stroke-width="2"/>
+        <circle cx="181" cy="198" r="56" fill="#6c47ff"/>
+        <path d="M162 198 l14 14 l28 -28" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <rect x="348" y="96" width="280" height="28" rx="14" fill="#111215" opacity="0.85"/>
+        <rect x="348" y="144" width="220" height="18" rx="9" fill="#111215" opacity="0.35"/>
+        <rect x="348" y="176" width="250" height="18" rx="9" fill="#111215" opacity="0.25"/>
+        <rect x="348" y="232" width="236" height="64" rx="32" fill="#6c47ff"/>
+        <text x="466" y="270" font-family="Manrope, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">LANDING PAGE</text>
+        <rect x="46" y="340" width="588" height="96" rx="20" fill="#111215"/>
+        <text x="74" y="396" font-family="Manrope, sans-serif" font-size="21" font-weight="600" fill="#ffffff">Быстрый запуск и проверка спроса</text>
+      </g>
+      <!-- Floating Glass Analytics Card -->
+      <g transform="translate(520, 520)" filter="url(#fsh)">
+        <rect width="290" height="250" rx="28" fill="#111215"/>
+        <path d="M45 180 L105 135 L165 155 L245 80" stroke="#d8c7ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="245" cy="80" r="10" fill="#ffffff"/>
+        <text x="45" y="56" font-family="Manrope, sans-serif" font-size="16" font-weight="800" fill="#d8c7ff" letter-spacing="1.5">KOMA</text>
+      </g>
+    </svg>

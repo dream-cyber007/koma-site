@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500">
+      <defs>
+        <style>
+          @keyframes orbitSpin1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+          @keyframes orbitSpin2 { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+          @keyframes corePulse { 0%, 100% { transform: scale(0.92); opacity: 0.75; } 50% { transform: scale(1.14); opacity: 1; } }
+          .os1 { animation: orbitSpin1 12s linear infinite; transform-origin: 430px 280px; }
+          .os2 { animation: orbitSpin2 15s linear infinite; transform-origin: 430px 280px; }
+          .cp { animation: corePulse 3s ease-in-out infinite; transform-origin: 430px 280px; }
+        </style>
+        <radialGradient id="aiGlow" cx="0.6" cy="0.55" r="0.6">
+          <stop offset="0%" stop-color="#6c79e8" stop-opacity="0.82"/>
+          <stop offset="60%" stop-color="#23284a" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="700" height="500" fill="#000000"/>
+      <circle cx="430" cy="280" r="320" fill="url(#aiGlow)" class="cp"/>
+      <g stroke="#ffffff" stroke-opacity="0.28" fill="none">
+        <g class="os1">
+          <ellipse cx="430" cy="280" rx="250" ry="105" transform="rotate(-25 430 280)"/>
+          <circle cx="650" cy="180" r="8" fill="#ffb84d"/>
+        </g>
+        <g class="os2">
+          <ellipse cx="430" cy="280" rx="250" ry="105" transform="rotate(25 430 280)"/>
+          <circle cx="210" cy="180" r="8" fill="#6c79e8"/>
+        </g>
+        <g class="os1">
+          <ellipse cx="430" cy="280" rx="250" ry="105" transform="rotate(90 430 280)"/>
+        </g>
+        <circle cx="430" cy="280" r="54" fill="#5e6ad2" fill-opacity="0.45" stroke-opacity="0.55" class="cp"/>
+      </g>
+    </svg>

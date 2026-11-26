@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500">
+      <defs>
+        <style>
+          @keyframes layerSlide1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-18px, -14px); } }
+          @keyframes layerSlide2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(16px, -22px); } }
+          @keyframes layerSlide3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-24px, 12px); } }
+          .ls1 { animation: layerSlide1 4s ease-in-out infinite; }
+          .ls2 { animation: layerSlide2 4.8s ease-in-out infinite; }
+          .ls3 { animation: layerSlide3 3.6s ease-in-out infinite; }
+        </style>
+        <linearGradient id="cubeG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#5d709e" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#151924" stop-opacity="0.18"/>
+        </linearGradient>
+      </defs>
+      <rect width="700" height="500" fill="#000000"/>
+      <g stroke="#ffffff" stroke-opacity="0.22" fill="url(#cubeG)">
+        <rect x="180" y="70" width="460" height="420" rx="24" class="ls1"/>
+        <rect x="250" y="140" width="460" height="420" rx="24" class="ls2"/>
+        <rect x="320" y="210" width="460" height="420" rx="24" class="ls3"/>
+        <rect x="390" y="280" width="460" height="420" rx="24" class="ls1"/>
+      </g>
+    </svg>

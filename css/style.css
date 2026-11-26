@@ -1,0 +1,3319 @@
+/* ==========================================================================
+   KOMA — Премиальный шаблон веб-студии (по референсу Cuberto)
+   Стек: Чистый CSS3 без препроцессоров и сборщиков
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ЛОКАЛЬНЫЕ ШРИФТЫ (Manrope — официальная кириллическая гарнитура Cuberto)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   2. ПЕРЕМЕННЫЕ ДИЗАЙН-СИСТЕМЫ (ТОКЕНЫ CUBERTO)
+   -------------------------------------------------------------------------- */
+:root {
+  --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Цветовая палитра Cuberto */
+  --color-bg-light: #ffffff;
+  --color-bg-dark: #000000;
+  --color-text-dark: #000000;
+  --color-text-light: #ffffff;
+  --color-text-muted: #767676;
+  --color-surface-gray: #eeeeee;
+  --color-surface-lavender: #f1f3fa;
+  --color-surface-mint: #e3f5f3;
+  --color-accent: #ffb84d;
+  --color-border-light: rgba(0, 0, 0, 0.12);
+  --color-border-dark: rgba(255, 255, 255, 0.18);
+
+  /* Радиусы скругления */
+  --radius-section: 8rem;
+  --radius-card: 2rem;
+  --radius-pill: 9999px;
+
+  /* Переходы для базовых состояний (кнопки, меню) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 4.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   3. СБРОС СТИЛЕЙ И БАЗОВАЯ ФЛЮИДНАЯ ТИПОГРАФИКА (1rem = 10px на 1600px)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-main);
+  /* Флюидная сетка Cuberto: на 375px 1rem = 10px */
+  font-size: 2.66667vw;
+  line-height: 1.15;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  html {
+    /* На десктопе/ноутбуке пропорциональное масштабирование от 1600px */
+    font-size: 0.625vw;
+  }
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 10px;
+  }
+}
+
+html.menu-open,
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text-dark);
+  background-color: var(--color-bg-light);
+  font-size: 1.6rem;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #ffffff;
+  background: #333333;
+}
+
+a {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+  padding: 0;
+}
+
+figure,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. СЕТКА И КОНТЕЙНЕРЫ (.Container)
+   -------------------------------------------------------------------------- */
+.Container {
+  width: 100%;
+  padding: 0 1.6rem;
+}
+
+@media (min-width: 768px) {
+  .Container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 10rem;
+  }
+
+  .Container.-size-lg {
+    padding: 0 20rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .Container {
+    padding: 0 12rem;
+  }
+
+  .Container.-size-lg {
+    padding: 0 24rem;
+  }
+}
+
+/* Кастомный курсор Cuberto (Mouse Follower с mix-blend-mode: exclusion) */
+.LoaderPlaceholder {
+  display: none;
+  pointer-events: none;
+}
+
+.CursorPlaceholder {
+  display: none;
+  pointer-events: none;
+}
+
+@media (pointer: fine) {
+  .CursorPlaceholder {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 950;
+    contain: layout style size;
+    pointer-events: none;
+    mix-blend-mode: exclusion;
+    will-change: transform;
+    transition: opacity 0.3s, color 0.4s;
+  }
+
+  .CursorPlaceholder::before {
+    content: "";
+    position: absolute;
+    top: -5rem;
+    left: -5rem;
+    display: block;
+    width: 10rem;
+    height: 10rem;
+    background: #ffffff;
+    border-radius: 50%;
+    transform: scale(0.1);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+  }
+
+  .CursorPlaceholder.-pointer::before {
+    transform: scale(0.26);
+  }
+
+  .CursorPlaceholder.-hidden::before {
+    transform: scale(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. КНОПКИ И ИНТЕРАКТИВНЫЕ ЭЛЕМЕНТЫ (.CtaButton, .MoreButton, .RoundButton)
+   -------------------------------------------------------------------------- */
+.CtaButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  white-space: nowrap;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  padding: 2rem 2.8rem;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform 0.3s;
+}
+
+@media (min-width: 768px) {
+  .CtaButton {
+    font-size: 2.2rem;
+    padding: 3rem 5.4rem;
+  }
+}
+
+.CtaButton .border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.CtaButton.-fill {
+  color: var(--color-text-light);
+  background: var(--color-bg-dark);
+}
+
+.CtaButton.-fill .border {
+  display: none;
+}
+
+.CtaButton.-fill.-inverse {
+  color: var(--color-text-dark);
+  background: var(--color-bg-light);
+}
+
+.CtaButton.-inverse:not(.-fill) {
+  color: var(--color-text-light);
+}
+
+.CtaButton.-size-md {
+  height: 5.6rem;
+  padding: 0 2.8rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.CtaButton.-size-sm {
+  padding: 1.4rem 2.4rem;
+  font-size: 1.8rem;
+}
+
+@media (min-width: 768px) {
+  .CtaButton.-size-sm {
+    font-size: 2.2rem;
+  }
+}
+
+/* Эффект заливки снизу и смены текста при наведении (простое состояние кнопки) */
+.CtaButton .ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+  transform: translateZ(0);
+}
+
+.CtaButton.-fill .ripple {
+  inset: 1px;
+}
+
+.CtaButton .ripple span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  border-radius: 50% 50% 0 0;
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0, 1);
+}
+
+.CtaButton .title {
+  position: relative;
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+  line-height: 1.18;
+  height: 1.18em;
+}
+
+.CtaButton .title span {
+  display: block;
+  line-height: 1.18;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.CtaButton .title span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 112%;
+  left: 0;
+  right: 0;
+  display: block;
+  line-height: 1.18;
+  color: var(--color-text-light);
+}
+
+.CtaButton.-inverse:not(.-fill) .title span::after,
+.CtaButton.-fill:not(.-inverse) .title span::after {
+  color: var(--color-text-dark);
+}
+
+.CtaButton.-fill.-inverse .title span::after {
+  color: var(--color-text-light);
+}
+
+@media (pointer: fine) {
+  .CtaButton:hover {
+    transition: transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1);
+    transform: scaleX(1.02);
+  }
+
+  .CtaButton:hover .ripple span {
+    transform: translateY(0);
+    border-radius: 0;
+    transition-duration: 0.5s, 0.9s;
+  }
+
+  .CtaButton:hover .title span {
+    transform: translateY(-112%);
+  }
+}
+
+/* Кнопка "Подробнее / Обсудить" внутри карточек услуг (.MoreButton — 1:1 Cuberto) */
+.MoreButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-size: 2rem;
+  font-weight: inherit;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.MoreButton .title {
+  position: relative;
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+  line-height: 1.25;
+  height: 1.25em;
+}
+
+.MoreButton .title span {
+  display: block;
+  line-height: 1.25;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.MoreButton .title span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 108%;
+  left: 0;
+  display: block;
+  line-height: 1.25;
+  transform: scale(0.9);
+  transition: transform 0.4s;
+}
+
+.MoreButton:hover .title span::after {
+  transform: scale(1);
+}
+
+@media (pointer: fine) {
+  .MoreButton:hover .title span {
+    transform: translateY(-108%);
+  }
+}
+
+.MoreButton .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: opacity 0.2s, transform 0.4s;
+}
+
+@media (pointer: fine) {
+  .MoreButton:hover .icon {
+    transition: transform 0.7s cubic-bezier(0.34, 4.56, 0.64, 1);
+    transform: scale(0.95);
+  }
+}
+
+.MoreButton .icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: #ffffff;
+  fill: none;
+  filter: invert(1);
+}
+
+/* Круглая иконка-кнопка соцсетей (.RoundButton) */
+.RoundButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 50%;
+  color: var(--color-text-light);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .RoundButton {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+.RoundButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transition: transform 0.4s var(--ease-out-expo), background 0.3s;
+}
+
+.RoundButton .icon {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.RoundButton .icon svg {
+  width: 2.2rem;
+  height: 2.2rem;
+  fill: currentColor;
+}
+
+@media (pointer: fine) {
+  .RoundButton:hover::before {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. ШАПКА САЙТА И НАВИГАЦИЯ (.Navbar — 1:1 механика Cuberto)
+   -------------------------------------------------------------------------- */
+.Navbar {
+  position: relative;
+  z-index: 100;
+}
+
+.Navbar .fill {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .Navbar .fill {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8rem;
+    background: #fffffff2;
+    backdrop-filter: blur(12px) saturate(300%);
+    -webkit-backdrop-filter: blur(12px) saturate(300%);
+    z-index: 94;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: transform 0.3s, visibility 0s 0.3s;
+  }
+
+  .Navbar.-fixed.-visible .fill {
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+}
+
+.Navbar .strip {
+  position: fixed;
+  top: 1.2rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  z-index: 95;
+}
+
+@media (max-width: 767px) {
+  .Navbar .strip {
+    padding: 0 1.6rem;
+    transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1), left 0.6s cubic-bezier(0.16, 1, 0.3, 1), right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .Navbar .strip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffffd9;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid #d5d7da;
+    border-radius: 3rem;
+    transition: border-radius 0.5s, backdrop-filter 0.5s;
+  }
+
+  .Navbar.-open .strip::before {
+    background: #fffffff2;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 1.8rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .Navbar .strip {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8rem;
+    transition: transform 0.3s;
+  }
+
+  .Navbar.-fixed:not(.-visible) .strip {
+    transform: translateY(-100%);
+  }
+
+  .Navbar.-fixed.-visible .strip {
+    transform: translateY(0);
+  }
+}
+
+.Navbar .Container {
+  height: 100%;
+}
+
+.Navbar .grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 5.2rem auto;
+  grid-template-columns: auto min-content;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .Navbar .grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    gap: 4rem;
+  }
+}
+
+.Navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-text-dark);
+  will-change: transform;
+}
+
+.Navbar .logo__mark {
+  width: 3.8rem;
+  height: 3.8rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.Navbar .logo__dot {
+  color: #ff7a1a;
+}
+
+@media (min-width: 768px) {
+  .Navbar .logo {
+    font-size: 2.7rem;
+  }
+
+  .Navbar .logo__mark {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .Navbar .grid__col.-menu {
+    grid-area: 2 / span 2;
+    display: grid;
+    grid-template-rows: 0fr;
+    align-items: start;
+    overflow: hidden;
+    transition: grid-template-rows 0.5s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .Navbar.-open .grid__col.-menu {
+    grid-template-rows: 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .Navbar .grid__col.-toggle {
+    display: none;
+  }
+}
+
+.Navbar .menu {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .Navbar .menu {
+    opacity: 0;
+    padding-bottom: 2.4rem;
+    transition: opacity 0.35s;
+  }
+
+  .Navbar.-open .menu {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .Navbar .menu {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    overflow: visible;
+  }
+}
+
+.Navbar .menu__caption {
+  margin: 2rem 0 1.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 1.4rem;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .Navbar .menu__caption {
+    display: none;
+  }
+}
+
+.Navbar .navs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+@media (min-width: 768px) {
+  .Navbar .navs {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 -2rem;
+  }
+}
+
+.Navbar .nav {
+  will-change: transform, opacity;
+}
+
+.Navbar .nav__toggle {
+  position: relative;
+  display: block;
+  width: fit-content;
+  padding: 0.6rem 0;
+  font-size: 3.4rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .Navbar .nav__toggle {
+    padding: 0.6rem 2rem;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+}
+
+.Navbar .nav__toggle::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid currentColor;
+  transform: scaleX(0);
+}
+
+@media (min-width: 768px) {
+  .Navbar .nav__toggle::after {
+    left: 2rem;
+    right: 2rem;
+  }
+}
+
+.Navbar .nav:not([style*="transform"]).-active .nav__toggle::after {
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scaleX(1);
+}
+
+.Navbar .nav__title {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.25;
+  height: 1.25em;
+}
+
+.Navbar .nav__title span {
+  position: relative;
+  display: block;
+  line-height: 1.25;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.Navbar .nav__title span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 108%;
+  left: 0;
+  right: 0;
+  display: block;
+  line-height: 1.25;
+  transform: scale(0.9);
+  transition: transform 0.4s;
+}
+
+.Navbar .nav:hover .nav__title span::after {
+  transform: scale(1);
+}
+
+@media (pointer: fine) {
+  .Navbar .nav:hover .nav__title span {
+    transform: translateY(-108%);
+  }
+}
+
+.Navbar .actions {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .Navbar .actions {
+    margin-top: 0;
+  }
+}
+
+.Navbar .action {
+  will-change: transform, opacity;
+}
+
+/* Кнопка мобильного меню (Бургер 1:1 по ключевым кадрам Cuberto) */
+.Navbar .toggle {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.Navbar .toggle::before {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+}
+
+.Navbar .toggle span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 2.2rem;
+  height: 2px;
+  margin: auto;
+  background: currentColor;
+  transition: top 0.25s, transform 0.3s;
+}
+
+.Navbar .toggle span:first-child {
+  top: -8px;
+}
+
+.Navbar .toggle span:last-child {
+  top: 6px;
+}
+
+.Navbar.-open .toggle span:first-child {
+  animation: cb-btn_menu-open-top 0.6s cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
+.Navbar.-open .toggle span:last-child {
+  animation: cb-btn_menu-open-bottom 0.6s cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
+@keyframes cb-btn_menu-open-top {
+  0% {
+    opacity: 1;
+    top: -8px;
+    left: 0;
+    transform: rotate(0) scaleX(1);
+    transform-origin: left center;
+  }
+  30% {
+    opacity: 1;
+    top: -8px;
+    left: 0;
+    transform: rotate(0) scaleX(0);
+  }
+  30.1% {
+    opacity: 0;
+    top: -8px;
+    left: 0;
+    transform: rotate(0) scaleX(0);
+  }
+  31% {
+    opacity: 1;
+    top: -12px;
+    left: 4px;
+    transform: rotate(45deg) scaleX(0);
+  }
+  80%,
+  100% {
+    opacity: 1;
+    top: -12px;
+    left: 4px;
+    transform: rotate(45deg) scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes cb-btn_menu-open-bottom {
+  0% {
+    opacity: 1;
+    top: 6px;
+    right: 0;
+    transform: rotate(0) scaleX(1);
+    transform-origin: right center;
+  }
+  50% {
+    opacity: 1;
+    top: 6px;
+    right: 0;
+    transform: rotate(0) scaleX(0);
+  }
+  50.1% {
+    opacity: 0;
+    top: 6px;
+    right: 0;
+    transform: rotate(0) scaleX(0);
+  }
+  51%,
+  55% {
+    opacity: 1;
+    top: -12px;
+    right: 4px;
+    transform: rotate(-45deg) scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    top: -12px;
+    right: 4px;
+    transform: rotate(-45deg) scaleX(1);
+    transform-origin: right center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. ПЕРВЫЙ ЭКРАН (.TopheadSection)
+   -------------------------------------------------------------------------- */
+.TopheadSection {
+  position: relative;
+  padding: 12.5rem 0 5.5rem;
+}
+
+@media (min-width: 768px) {
+  .TopheadSection {
+    padding: 19rem 0 8.5rem;
+  }
+}
+
+.TopheadSection .eyebrow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.4rem;
+}
+
+.TopheadSection .eyebrow__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-lavender);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.TopheadSection .eyebrow__dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.TopheadSection > .Container > .title {
+  font-size: 4.1rem;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .TopheadSection > .Container > .title {
+    max-width: 118rem;
+    margin: 0 auto;
+    font-size: 8.6rem;
+    line-height: 0.98;
+    text-align: center;
+  }
+}
+
+.TopheadSection > .Container > .text {
+  max-width: 82rem;
+  margin: 2.8rem auto 0;
+  font-size: 1.9rem;
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+  color: #1f1f1f;
+}
+
+@media (min-width: 768px) {
+  .TopheadSection > .Container > .text {
+    margin-top: 3.4rem;
+    font-size: 2.4rem;
+    line-height: 1.28;
+    text-align: center;
+  }
+}
+
+.TopheadSection .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 3.6rem;
+}
+
+@media (min-width: 768px) {
+  .TopheadSection .hero-actions {
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4.4rem;
+  }
+}
+
+.TopheadSection .details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2.4rem;
+  margin-top: 3.2rem;
+}
+
+@media (min-width: 768px) {
+  .TopheadSection .details {
+    justify-content: center;
+    margin-top: 4.2rem;
+  }
+}
+
+.TopheadSection .detail {
+  position: relative;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #555555;
+}
+
+@media (min-width: 768px) {
+  .TopheadSection .detail {
+    font-size: 1.5rem;
+  }
+}
+
+.TopheadSection .detail:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.4rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   8. ШОУРИЛ / ПРЕВЬЮ-ВИТРИНА (.PreviewSection)
+   -------------------------------------------------------------------------- */
+.PreviewSection {
+  position: relative;
+  z-index: 1;
+}
+
+.PreviewSection .main {
+  position: relative;
+  aspect-ratio: 355 / 400;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #e8e4df;
+  transform: translateZ(0);
+}
+
+@media (min-width: 768px) {
+  .PreviewSection .main {
+    aspect-ratio: 1920 / 1080;
+  }
+}
+
+.PreviewSection .media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.PreviewSection .media img,
+.PreviewSection .media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.PreviewSection .media .showreel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.PreviewSection .label {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.6rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 18, 21, 0.82);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 768px) {
+  .PreviewSection .label {
+    top: 4rem;
+    left: 4.5rem;
+    padding: 1.1rem 2.2rem;
+    font-size: 1.6rem;
+  }
+}
+
+.PreviewSection .label__badge {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Модальное окно полноэкранного шоурила (.ShowreelModal) */
+.ShowreelModal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 2rem;
+  border: none;
+  background: rgba(0, 0, 0, 0.94);
+  color: #ffffff;
+}
+
+.ShowreelModal[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ShowreelModal__box {
+  position: relative;
+  width: 100%;
+  max-width: 128rem;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #111215;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ShowreelModal__close {
+  position: absolute;
+  top: 2.4rem;
+  right: 2.4rem;
+  z-index: 10;
+  padding: 1.2rem 2.4rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: #000000;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   9. ИНТЕРАКТИВНЫЙ ЭЛАСТИЧНЫЙ РАЗДЕЛИТЕЛЬ (.Divider)
+   -------------------------------------------------------------------------- */
+.Divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.Divider svg {
+  position: absolute;
+  top: -99px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 200px;
+  pointer-events: none;
+}
+
+.Divider path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   10. СЕКЦИЯ ОБЗОРА И БЕНТО-ПРЕИМУЩЕСТВ (.OverviewSection)
+   -------------------------------------------------------------------------- */
+.OverviewSection {
+  position: relative;
+  margin: 8rem 0;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection {
+    margin: 13rem 0;
+  }
+}
+
+.OverviewSection .divider {
+  margin: 0 0 3rem;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .divider {
+    margin: 0 0 5rem;
+  }
+}
+
+.OverviewSection .grid {
+  display: grid;
+  gap: 2.4rem;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+
+.OverviewSection .grid__col.-left {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .grid__col.-left {
+    flex: 0 0 28%;
+  }
+}
+
+.OverviewSection .grid__col.-right {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.OverviewSection .caption h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .caption h2 {
+    font-size: 1.6rem;
+  }
+}
+
+.OverviewSection .text {
+  font-size: 2rem;
+  line-height: 1.36;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .text {
+    max-width: 92%;
+    font-size: 2.6rem;
+    line-height: 1.32;
+  }
+}
+
+.OverviewSection .text p + p {
+  margin-top: 1em;
+}
+
+/* Бенто-плитки преимуществ (.tiles / .tile) */
+.OverviewSection .tiles {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .tiles {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.8rem;
+    margin-top: 7.2rem;
+  }
+}
+
+.OverviewSection .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4rem;
+  padding: 3rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-lavender);
+  min-height: 22rem;
+}
+
+.OverviewSection .tile.-highlighted {
+  background: var(--color-surface-mint);
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .tile {
+    grid-column: span 4;
+    padding: 4rem;
+    min-height: 30rem;
+  }
+
+  .OverviewSection .tile.-span-6 {
+    grid-column: span 6;
+  }
+}
+
+.OverviewSection .tile__icon svg {
+  width: 4rem;
+  height: 4rem;
+  stroke: #000000;
+  fill: none;
+}
+
+.OverviewSection .tile__text {
+  font-size: 2.2rem;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .tile__text {
+    font-size: 2.7rem;
+  }
+}
+
+.OverviewSection .tile__text strong {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 5.4rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .tile__text strong {
+    font-size: 7.4rem;
+  }
+}
+
+.OverviewSection .tile__text small {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #333333;
+}
+
+@media (min-width: 768px) {
+  .OverviewSection .tile__text small {
+    font-size: 1.5rem;
+  }
+}
+
+.OverviewSection .tile__desc {
+  margin-top: 1rem;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #333333;
+}
+
+/* --------------------------------------------------------------------------
+   11. СТЕКОВЫЕ КАРТОЧКИ УСЛУГ (.FeatureSection)
+   -------------------------------------------------------------------------- */
+.FeatureSection {
+  margin: 8rem 0;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection {
+    margin: 10rem 0 12rem;
+  }
+}
+
+.FeatureSection .section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .section-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 6.4rem;
+  }
+}
+
+.FeatureSection .header {
+  font-size: 4.2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .header {
+    font-size: 7.4rem;
+    line-height: 1;
+  }
+}
+
+.FeatureSection .section-sub {
+  max-width: 44rem;
+  font-size: 1.8rem;
+  line-height: 1.4;
+  color: #444444;
+}
+
+.FeatureSection .main {
+  position: relative;
+}
+
+.FeatureSection .items {
+  counter-reset: feature-item-num;
+  display: grid;
+  gap: 1rem;
+}
+
+.FeatureSection .item {
+  position: relative;
+  padding: 3rem;
+  border-radius: 2rem;
+  overflow: hidden;
+  color: #000000;
+}
+
+@media (max-width: 767px) {
+  .FeatureSection .item {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item {
+    padding: 6rem;
+  }
+}
+
+.FeatureSection .item.-active {
+  color: #ffffff;
+}
+
+.FeatureSection .item__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #eeeeee;
+}
+
+@media (max-width: 767px) {
+  .FeatureSection .item__fill {
+    transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.FeatureSection .item.-active .item__fill {
+  background: #000000;
+}
+
+.FeatureSection .item__bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .FeatureSection .item__bg {
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__bg {
+    left: auto;
+  }
+}
+
+.FeatureSection .item.-active .item__bg {
+  opacity: 1;
+}
+
+.FeatureSection .item__bg img {
+  display: block;
+  vertical-align: top;
+  object-fit: cover;
+  object-position: bottom center;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__bg img {
+    width: 70rem;
+    height: 50rem;
+    max-width: 100%;
+  }
+}
+
+.FeatureSection .item__head {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__head {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.FeatureSection .item__title {
+  font-size: 3.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__title {
+    font-size: 4.2rem;
+  }
+}
+
+.FeatureSection .item__num {
+  opacity: 0.2;
+}
+
+@media (max-width: 767px) {
+  .FeatureSection .item__num {
+    margin: 0 0 0.8rem;
+    font-size: 2rem;
+    line-height: 1.1;
+    transition: opacity 0.2s;
+  }
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__num {
+    text-align: right;
+    font-size: 2.6rem;
+    line-height: 1.1;
+  }
+}
+
+.FeatureSection .item.-active .item__num {
+  opacity: 0.5;
+}
+
+.FeatureSection .item__num::after {
+  content: counter(feature-item-num, decimal-leading-zero);
+  counter-increment: feature-item-num;
+}
+
+/* Пошаговое раскрытие карточек услуг при скролле и аккордеон на мобильных (1:1 Cuberto) */
+.FeatureSection .item__accordion {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 0fr;
+  align-items: start;
+}
+
+@media (max-width: 767px) {
+  .FeatureSection .item__accordion {
+    transition: grid-template-rows 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__accordion {
+    grid-template-rows: 1fr;
+  }
+}
+
+.FeatureSection .item.-active .item__accordion {
+  grid-template-rows: 1fr;
+}
+
+.FeatureSection .item__content {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .FeatureSection .item__content {
+    transition: opacity 0.2s;
+  }
+
+  .FeatureSection .item.-active .item__content {
+    opacity: 1;
+    transition-duration: 0.6s;
+  }
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item.-active .item__content {
+    opacity: 1;
+  }
+}
+
+.FeatureSection .item__text {
+  margin: 2.4rem 0 0;
+  font-size: 2rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__text {
+    max-width: 56rem;
+    margin: 3.2rem 0 0;
+  }
+}
+
+.FeatureSection .item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.FeatureSection .item__tag {
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 1.3rem;
+  font-weight: 500;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.FeatureSection .item__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1rem;
+  margin-top: 2.4rem;
+}
+
+.FeatureSection .item__price-prefix {
+  font-size: 1.7rem;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.FeatureSection .item__price-value {
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__price-prefix {
+    font-size: 1.9rem;
+  }
+
+  .FeatureSection .item__price-value {
+    font-size: 3.4rem;
+  }
+}
+
+.FeatureSection .item__price-note {
+  font-size: 1.5rem;
+  font-weight: 400;
+  opacity: 0.58;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__price-note {
+    font-size: 1.65rem;
+  }
+}
+
+.FeatureSection .item__action {
+  margin: 2.4rem 0 7rem;
+}
+
+@media (min-width: 768px) {
+  .FeatureSection .item__action {
+    margin: 2.4rem 0 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. СЕКЦИЯ КЛИЕНТОВ — КОМПАКТНАЯ ДВУХРЯДНАЯ БЕГУЩАЯ ЛЕНТА (.LogoreelSection)
+   -------------------------------------------------------------------------- */
+.LogoreelSection {
+  position: relative;
+  margin: 6rem 0 8rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection {
+    margin: 8rem 0 11rem;
+  }
+}
+
+.LogoreelSection .logoreel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 2.8rem;
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection .logoreel-head {
+    margin-bottom: 3.8rem;
+  }
+}
+
+.LogoreelSection .header {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection .header {
+    font-size: 3.4rem;
+  }
+}
+
+.LogoreelSection .logoreel-count {
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #777777;
+}
+
+.LogoreelSection .marquee-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection .marquee-wrap {
+    gap: 1.8rem;
+    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+}
+
+.LogoreelSection .marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+}
+
+.LogoreelSection .marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection .marquee__track {
+    gap: 2rem;
+  }
+}
+
+.LogoreelSection .marquee.-left .marquee__track {
+  animation: logoreelScrollLeft 52s linear infinite;
+}
+
+.LogoreelSection .marquee.-right .marquee__track {
+  animation: logoreelScrollRight 56s linear infinite;
+}
+
+@keyframes logoreelScrollLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes logoreelScrollRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.LogoreelSection .marquee__item {
+  position: relative;
+  flex-shrink: 0;
+  width: 15.6rem;
+  height: 6.8rem;
+  padding: 1.2rem 2rem;
+  border-radius: 1.6rem;
+  background: #f6f7fa;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s, transform 0.35s var(--ease-out-expo), background 0.3s, border-color 0.3s;
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection .marquee__item {
+    width: 19.6rem;
+    height: 7.8rem;
+    padding: 1.4rem 2.6rem;
+  }
+}
+
+.LogoreelSection .marquee__item img {
+  max-width: 100%;
+  max-height: 4rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.72;
+  transition: filter 0.35s, opacity 0.35s, transform 0.35s var(--ease-out-expo);
+}
+
+@media (min-width: 768px) {
+  .LogoreelSection .marquee__item img {
+    max-height: 4.6rem;
+  }
+}
+
+.LogoreelSection .marquee__label {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translate(-50%, 0.4rem);
+  padding: 0.2rem 0.8rem;
+  border-radius: 99rem;
+  background: #111215;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+@media (pointer: fine) {
+  .LogoreelSection .marquee-wrap:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .LogoreelSection .marquee-wrap:hover .marquee__item {
+    opacity: 0.38;
+  }
+
+  .LogoreelSection .marquee-wrap .marquee__item:hover {
+    opacity: 1;
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.18);
+    transform: translateY(-0.2rem) scale(1.03);
+    z-index: 3;
+  }
+
+  .LogoreelSection .marquee-wrap .marquee__item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  .LogoreelSection .marquee-wrap .marquee__item:hover .marquee__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. СЕКЦИЯ ВИТРИНЫ ПРОЕКТОВ, СТАНДАРТОВ И ФОРМАТОВ (.SummarySection)
+   -------------------------------------------------------------------------- */
+.SummarySection {
+  position: relative;
+  margin: 8rem 0;
+}
+
+@media (min-width: 768px) {
+  .SummarySection {
+    margin: 15rem 0;
+  }
+}
+
+.SummarySection.-inverse {
+  color: var(--color-text-light);
+}
+
+.SummarySection.-fill {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+@media (min-width: 768px) {
+  .SummarySection.-fill {
+    padding-top: 15rem;
+    padding-bottom: 13rem;
+  }
+}
+
+.SummarySection .fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-light);
+}
+
+@media (min-width: 768px) {
+  .SummarySection .fill {
+    border-radius: var(--radius-section);
+  }
+}
+
+.SummarySection.-inverse .fill {
+  background: var(--color-bg-dark);
+}
+
+@media (min-width: 768px) {
+  .SummarySection:has(+ section.-fill) .fill {
+    border-radius: var(--radius-section) var(--radius-section) 0 0;
+    bottom: -8rem;
+  }
+}
+
+.SummarySection .content,
+.SummarySection .main {
+  position: relative;
+  z-index: 2;
+}
+
+.SummarySection .header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .header-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 10rem;
+  }
+}
+
+.SummarySection .header {
+  font-size: 4.2rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0 0 4rem;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .header {
+    font-size: 8rem;
+    margin: 0 0 10rem;
+  }
+}
+
+.SummarySection .header-row .header {
+  margin-bottom: 0;
+}
+
+.SummarySection .header.-center {
+  text-align: center;
+}
+
+.SummarySection .header-note {
+  max-width: 46rem;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+/* 3-колоночная сетка карточек сайтов в Витрине решений (.cards / .Card) */
+.SummarySection .cards {
+  display: grid;
+  gap: 4.8rem;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 3.6rem;
+  }
+}
+
+.Card {
+  display: block;
+  text-decoration: none;
+}
+
+.Card .preview {
+  position: relative;
+  display: block;
+  aspect-ratio: 365 / 420;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #16181f;
+  transform: translateZ(0);
+  transition: transform 0.8s var(--ease-out-expo), border-color 0.4s ease;
+}
+
+.SummarySection.-inverse .Card .preview {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (pointer: fine) {
+  .SummarySection.-inverse .Card:hover .preview {
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+}
+
+@media (min-width: 768px) {
+  .Card .preview {
+    aspect-ratio: 500 / 675;
+  }
+}
+
+.Card .preview__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.Card .preview__media img,
+.Card .preview__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+
+/* Интерактивный 60fps-слой превью карточек проектов (ANIMATION-08) */
+.Card .preview__media.-video {
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.Card .preview__media.-video canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (pointer: fine) {
+  .Card:hover .preview {
+    transform: scale(0.98);
+  }
+
+  .Card:hover .preview__media img,
+  .Card:hover .preview__media canvas {
+    transform: scale(1.05);
+  }
+}
+
+.Card .caption {
+  margin-top: 2.2rem;
+  font-size: 1.7rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .Card .caption {
+    margin-top: 3rem;
+    font-size: 2rem;
+  }
+}
+
+.Card .caption strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.Card .caption span {
+  opacity: 0.78;
+}
+
+.Card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+
+.Card .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s ease;
+}
+
+/* Выделенная плашка стоимости */
+.Card .tag.-price {
+  padding: 0.85rem 1.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 1;
+  color: #ffb84d;
+  background: rgba(255, 184, 77, 0.14);
+  border-color: rgba(255, 184, 77, 0.42);
+}
+
+/* Акцентная кнопка «Открыть сайт ↗» */
+.Card .tag.-cta {
+  padding: 0.85rem 1.8rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 1;
+  color: #0b0c0f;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.14);
+}
+
+@media (pointer: fine) {
+  .Card:hover .tag.-price {
+    border-color: rgba(255, 184, 77, 0.72);
+    background: rgba(255, 184, 77, 0.2);
+  }
+
+  .Card:hover .tag.-cta {
+    color: #0b0c0f;
+    background: #ffb84d;
+    border-color: #ffb84d;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 184, 77, 0.35);
+  }
+}
+
+/* Выделенная главная CTA-кнопка под витриной решений */
+.CtaButton.-spotlight {
+  font-weight: 600;
+  box-shadow:
+    0 14px 40px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.CtaButton.-spotlight .ripple span {
+  background: linear-gradient(90deg, #ff7a1a 0%, #ffb84d 100%);
+}
+
+.CtaButton.-spotlight .title span::after {
+  color: #0b0c0f;
+}
+
+@media (pointer: fine) {
+  .CtaButton.-spotlight:hover {
+    box-shadow:
+      0 18px 46px rgba(255, 122, 26, 0.38),
+      0 0 0 1px #ffb84d;
+  }
+}
+
+.SummarySection .more {
+  margin-top: 6rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .more {
+    margin-top: 11rem;
+  }
+}
+
+/* Веерная раскладка пастельных карточек принципов / отзывов (.testimonials) */
+.SummarySection .testimonials {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+}
+
+@media (min-width: 1024px) {
+  .SummarySection .testimonials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0 -6rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.SummarySection .testimonial {
+  background: var(--color-surface-lavender);
+  border-radius: 1.6rem;
+  padding: 3rem;
+  overflow: hidden;
+}
+
+.SummarySection .testimonial:nth-child(2n) {
+  background: var(--color-surface-mint);
+}
+
+@media (min-width: 1024px) {
+  .SummarySection .testimonial {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 39rem;
+    padding: 4.6rem;
+    border: 4px solid #ffffff;
+    transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .SummarySection .testimonial:nth-child(1) {
+    transform: translateY(8rem) translateX(22%) rotate(-8deg);
+  }
+
+  .SummarySection .testimonial:nth-child(2) {
+    z-index: 0;
+    transform: translateY(-2rem);
+  }
+
+  .SummarySection .testimonial:nth-child(3) {
+    transform: translateY(8rem) translateX(-20%) rotate(8deg);
+  }
+
+  .SummarySection .testimonial:nth-child(4) {
+    transform: translateY(-10rem) translateX(12%) rotate(-14deg);
+  }
+
+  .SummarySection .testimonial:nth-child(5) {
+    background: var(--color-surface-mint);
+    transform: translateY(-12rem) translateX(2%) rotate(14deg);
+  }
+
+  .SummarySection .testimonials:hover .testimonial {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+}
+
+.SummarySection .process-lead {
+  max-width: 68rem;
+  margin: -2.4rem auto 4.8rem;
+  text-align: center;
+  font-size: 1.9rem;
+  line-height: 1.45;
+  color: #333333;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .process-lead {
+    margin: -6rem auto 7.5rem;
+    font-size: 2.2rem;
+  }
+}
+
+.SummarySection .process-lead strong {
+  font-weight: 600;
+  color: #000000;
+}
+
+.SummarySection .testimonial__step {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.4rem;
+  margin-bottom: 2.2rem;
+  border-radius: 99rem;
+  background: rgba(0, 0, 0, 0.07);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.SummarySection .testimonial__step.-accent {
+  background: #000000;
+  color: #ffffff;
+}
+
+.SummarySection .testimonial__quotes {
+  width: 4rem;
+  height: 2.4rem;
+  margin-bottom: 2.4rem;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 40 24'><g fill='%23000' opacity='.12'><path d='M31.25 0a8.7 8.7 0 0 1 6.18 2.6A9 9 0 0 1 40 8.87l-.01.43c-.23 8.6-5.37 13.4-15.7 14.7h-.08a.65.65 0 0 1-.61-.45.7.7 0 0 1 .22-.74c2.8-2.1 4.21-3.91 4.38-5.63a8.8 8.8 0 0 1-5.35-5.8 9 9 0 0 1 1.39-7.82 8.7 8.7 0 0 1 7-3.56M3.75 1.6A8.66 8.66 0 0 1 15.3 2.97a9 9 0 0 1 2.22 5.89l-.02.43c-.22 8.6-5.36 13.4-15.7 14.7h-.08a.65.65 0 0 1-.6-.45.7.7 0 0 1 .22-.73c2.8-2.11 4.2-3.92 4.38-5.64a8.8 8.8 0 0 1-4.68-4.14A9 9 0 0 1 3.75 1.59'/></g></svg>");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.SummarySection .testimonial__title {
+  margin-bottom: 1.2rem;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.SummarySection .testimonial__text {
+  font-size: 1.7rem;
+  line-height: 1.45;
+  color: #222222;
+}
+
+.SummarySection .testimonial__divider {
+  width: 6rem;
+  height: 1px;
+  margin: 2.2rem 0;
+  background: currentColor;
+  opacity: 0.2;
+}
+
+.SummarySection .testimonial__meta {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.55;
+}
+
+/* 3-колоночная сетка форматов и решений (.entries / .Entry) */
+.SummarySection .entries {
+  display: grid;
+  gap: 4.8rem;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4rem;
+  }
+}
+
+.Entry {
+  display: block;
+  text-decoration: none;
+}
+
+.Entry .thumbnail {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #222530;
+  transform: translateZ(0);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.Entry .thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+@media (pointer: fine) {
+  .Entry:hover .thumbnail {
+    transform: scale(0.98);
+  }
+
+  .Entry:hover .thumbnail img {
+    transform: scale(1.03);
+  }
+}
+
+.Entry .category {
+  margin-top: 2.2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.55;
+}
+
+.Entry .title {
+  margin-top: 1rem;
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.Entry .desc {
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+.Entry .date {
+  margin-top: 1.4rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   14. СЕКЦИЯ ЧАСТЫХ ВОПРОСОВ (.FaqSection)
+   -------------------------------------------------------------------------- */
+.FaqSection {
+  position: relative;
+  padding: 6rem 0 10rem;
+}
+
+@media (min-width: 768px) {
+  .FaqSection {
+    padding: 12rem 0 14rem;
+  }
+}
+
+.FaqSection.-inverse {
+  color: var(--color-text-light);
+  background: var(--color-bg-dark);
+}
+
+.FaqSection .header {
+  margin: 0 0 4rem;
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .FaqSection .header {
+    margin: 0 0 8rem;
+    font-size: 8rem;
+  }
+}
+
+.FaqSection .item {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.FaqSection .item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.FaqSection .item__toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 3.4rem 0;
+  font-size: 2.1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+
+.FaqSection .item__toggle::-webkit-details-marker {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .FaqSection .item__toggle {
+    padding: 4rem 0;
+    font-size: 2.5rem;
+  }
+}
+
+.FaqSection .item__arr {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.FaqSection .item__arr::before,
+.FaqSection .item__arr::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.FaqSection .item__arr::before {
+  top: calc(50% - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.FaqSection .item__arr::after {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+}
+
+.FaqSection details[open] .item__arr {
+  transform: rotate(135deg);
+  color: var(--color-accent);
+}
+
+.FaqSection .item__content {
+  padding-bottom: 3.6rem;
+}
+
+.FaqSection .item__text {
+  max-width: 82rem;
+  font-size: 1.8rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.FaqSection .item__text p + p {
+  margin-top: 1em;
+}
+
+/* --------------------------------------------------------------------------
+   15. ФИНАЛЬНЫЙ ПРИЗЫВ И КОММЕРЧЕСКАЯ ФОРМА ЗАЯВКИ (.OutroSection)
+   -------------------------------------------------------------------------- */
+.OutroSection {
+  position: relative;
+  padding: 10rem 0;
+  color: var(--color-text-light);
+  background: var(--color-bg-dark);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .OutroSection {
+    padding: 14rem 0 12rem;
+  }
+}
+
+.OutroSection .bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.OutroSection .bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.OutroSection .content {
+  position: relative;
+  z-index: 2;
+}
+
+.OutroSection .outro-head {
+  text-align: center;
+  max-width: 82rem;
+  margin: 0 auto 6rem;
+}
+
+.OutroSection .header {
+  font-size: 4.4rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .OutroSection .header {
+    font-size: 7.6rem;
+  }
+}
+
+.OutroSection .text {
+  max-width: 64rem;
+  margin: 2.6rem auto 0;
+  font-size: 2rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (min-width: 768px) {
+  .OutroSection .text {
+    font-size: 2.3rem;
+  }
+}
+
+/* Коммерческий блок заявки в эстетике Cuberto */
+.LeadFormCard {
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 3.2rem 2.4rem;
+  border-radius: 3.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 768px) {
+  .LeadFormCard {
+    padding: 5.6rem 6.4rem;
+  }
+}
+
+.LeadFormCard__group {
+  margin-bottom: 3.6rem;
+}
+
+.LeadFormCard__label {
+  display: block;
+  margin-bottom: 1.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.LeadFormCard__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.LeadPill {
+  position: relative;
+  cursor: pointer;
+}
+
+.LeadPill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.LeadPill span {
+  display: inline-block;
+  padding: 1.2rem 2.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 1.6rem;
+  font-weight: 500;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.LeadPill input:checked + span {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.LeadFormCard__inputs {
+  display: grid;
+  gap: 2.4rem;
+}
+
+@media (min-width: 768px) {
+  .LeadFormCard__inputs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.8rem;
+  }
+}
+
+.LeadField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.LeadField.-full {
+  grid-column: 1 / -1;
+}
+
+.LeadField label {
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.LeadField input,
+.LeadField textarea {
+  width: 100%;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 1.9rem;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.25s;
+}
+
+.LeadField input::placeholder,
+.LeadField textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.LeadField input:focus,
+.LeadField textarea:focus {
+  border-bottom-color: #ffffff;
+}
+
+.LeadFormCard__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .LeadFormCard__footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.LeadFormCard__note {
+  max-width: 44rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.LeadFormCard__status {
+  display: none;
+  margin-top: 2.8rem;
+  padding: 2.2rem 2.6rem;
+  border-radius: 1.8rem;
+  background: rgba(255, 184, 77, 0.14);
+  border: 1px solid rgba(255, 184, 77, 0.45);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.LeadFormCard__status.is-visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   16. ПОДВАЛ САЙТА (.Footer)
+   -------------------------------------------------------------------------- */
+.Footer {
+  position: relative;
+  padding: 6rem 0 8rem;
+  color: var(--color-text-light);
+  background: var(--color-bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  .Footer {
+    padding: 10rem 0 11rem;
+  }
+}
+
+.Footer .grid {
+  display: grid;
+  gap: 5rem;
+}
+
+@media (min-width: 768px) {
+  .Footer .grid {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+
+.Footer .locations {
+  display: grid;
+  gap: 4rem;
+}
+
+@media (min-width: 768px) {
+  .Footer .locations {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 8rem;
+  }
+}
+
+.Footer .location__action {
+  margin-bottom: 2rem;
+}
+
+.Footer .location__caption {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+}
+
+.Footer .location__address {
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.Footer .navs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .Footer .navs {
+    text-align: right;
+    justify-content: end;
+    gap: 1.4rem 6rem;
+  }
+}
+
+.Footer .nav {
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+  .Footer .nav {
+    font-size: 2.3rem;
+  }
+}
+
+.Footer .nav__title {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.Footer .nav__title span {
+  position: relative;
+  display: block;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.Footer .nav__title span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: block;
+}
+
+@media (pointer: fine) {
+  .Footer .nav:hover .nav__title span {
+    transform: translateY(-100%);
+  }
+}
+
+.Footer .bgrid {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3.6rem;
+  margin-top: 6rem;
+}
+
+@media (min-width: 768px) {
+  .Footer .bgrid {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 7.2rem;
+  }
+}
+
+.Footer .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.4rem;
+  font-size: 1.5rem;
+}
+
+.Footer .copy {
+  opacity: 0.5;
+}
+
+.Footer .socials {
+  display: flex;
+  gap: 1.6rem;
+}
+
+/* ==========================================================================
+   15. СОВРЕМЕННЫЙ ИНДИКАТОР СКРОЛЛА (.ScrollTopBar + .ScrollHud + Scrollbar)
+   ========================================================================== */
+
+/* Стилизация системного скроллбара для Chrome / Edge / Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0e11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a3d45 0%, #ff7a1a 100%);
+  border-radius: 999px;
+  border: 2px solid #0d0e11;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff7a1a 0%, #ffb84d 100%);
+}
+
+/* 1) Верхняя лазерная линия прогресса чтения страницы */
+.ScrollTopBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 940;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.ScrollTopBar__fill {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #111216 0%, #ff7a1a 58%, #ffb84d 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  box-shadow: 0 0 12px rgba(255, 122, 26, 0.55);
+}
+
+.ScrollTopBar.-on-dark {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ScrollTopBar.-on-dark .ScrollTopBar__fill {
+  background: linear-gradient(90deg, #ff7a1a 0%, #ffb84d 70%, #ffffff 100%);
+  box-shadow: 0 0 16px rgba(255, 184, 77, 0.65);
+}
+
+/* 2) Плавающий интерактивный HUD скролла с радиальным кольцом и главами */
+.ScrollHud {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 15, 19, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background 0.35s var(--ease-out-expo),
+    border-color 0.35s var(--ease-out-expo),
+    box-shadow 0.35s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo),
+    opacity 0.35s ease;
+}
+
+.ScrollHud.-on-dark {
+  background: rgba(24, 26, 33, 0.88);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(255, 122, 26, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.menu-open .ScrollHud,
+html:has(dialog[open]) .ScrollHud {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.96);
+}
+
+/* Блок глав и быстрых точек перехода */
+.ScrollHud__chapters {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 118px;
+}
+
+.ScrollHud__label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ScrollHud__index {
+  color: #ffb84d;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.ScrollHud__sep {
+  opacity: 0.42;
+}
+
+.ScrollHud__label {
+  color: rgba(255, 255, 255, 0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ScrollHud__label.-switching {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+.ScrollHud__dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ScrollHud__dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition:
+    width 0.35s var(--ease-out-expo),
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ScrollHud__dot::before {
+  content: "";
+  position: absolute;
+  inset: -6px -3px;
+}
+
+.ScrollHud__dot:hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: scale(1.18);
+}
+
+.ScrollHud__dot.-active {
+  width: 20px;
+  background: linear-gradient(90deg, #ff7a1a 0%, #ffb84d 100%);
+  box-shadow: 0 0 8px rgba(255, 122, 26, 0.55);
+}
+
+/* Радиальная кнопка прогресса (% / вниз / наверх) */
+.ScrollHud__ring-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  transition: background 0.25s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.ScrollHud__ring-btn:hover {
+  background: rgba(255, 122, 26, 0.18);
+  transform: scale(1.05);
+}
+
+.ScrollHud__ring-btn:active {
+  transform: scale(0.95);
+}
+
+.ScrollHud__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ScrollHud__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 2.4;
+}
+
+.ScrollHud__progress {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 116.24;
+  stroke-dashoffset: 116.24;
+  will-change: stroke-dashoffset;
+}
+
+.ScrollHud__percent {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #ffffff;
+  transition: opacity 0.22s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.ScrollHud__down,
+.ScrollHud__up {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(4px) scale(0.85);
+  transition: opacity 0.22s ease, transform 0.28s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.ScrollHud__down svg,
+.ScrollHud__up svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Состояние на самом верху страницы (приглашение к скроллу вниз) */
+.ScrollHud.-at-top .ScrollHud__percent {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.ScrollHud.-at-top .ScrollHud__down {
+  opacity: 1;
+  color: #ffb84d;
+  transform: translateY(0) scale(1);
+  animation: komaScrollCue 2s ease-in-out infinite;
+}
+
+/* Состояние при наведении на кольцо (когда уже прокрутили) или в самом низу */
+.ScrollHud:not(.-at-top) .ScrollHud__ring-btn:hover .ScrollHud__percent,
+.ScrollHud.-at-end .ScrollHud__percent {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.85);
+}
+
+.ScrollHud:not(.-at-top) .ScrollHud__ring-btn:hover .ScrollHud__up,
+.ScrollHud.-at-end .ScrollHud__up {
+  opacity: 1;
+  color: #ffb84d;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes komaScrollCue {
+  0%, 100% {
+    transform: translateY(-1.5px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+/* Мобильная адаптация: компактная круглая капсула без перегруза экрана */
+@media (max-width: 767px) {
+  .ScrollHud {
+    right: 14px;
+    bottom: 14px;
+    padding: 5px;
+    gap: 0;
+  }
+
+  .ScrollHud__chapters {
+    display: none;
+  }
+
+  .ScrollHud__ring-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ScrollHud.-at-top .ScrollHud__down {
+    animation: none;
+  }
+}

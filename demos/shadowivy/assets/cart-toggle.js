@@ -1,0 +1,2 @@
+if(!customElements.get("cart-toggle")){class CartToggle extends HTMLElement{static observedAttributes=["count"];constructor(){super(),this.elToggle=this.querySelector("a"),this.elCount=this.querySelector("[data-count]"),this.elToggle&&this.elToggle.addEventListener("click",ev=>{ev.preventDefault(),window.toggleCart()})}attributeChangedCallback(name,oldValue,newValue){this.elCount.innerHTML=`(${newValue})`}}customElements.define("cart-toggle",CartToggle)}
+//# sourceMappingURL=/cdn/shop/t/3/assets/cart-toggle.js.map?v=71753090050974622571726667454

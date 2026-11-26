@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" width="1920" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="outroGlow" cx="0.5" cy="0.95" r="0.75">
+      <stop offset="0%" stop-color="#4e588c" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#202542" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="pyrLine" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="900" fill="#000000"/>
+  <rect width="1920" height="900" fill="url(#outroGlow)"/>
+  <polygon points="960,40 120,900 1800,900" fill="none" stroke="url(#pyrLine)" stroke-width="1.5"/>
+  <polygon points="960,190 290,900 1630,900" fill="none" stroke="url(#pyrLine)" stroke-width="1.5"/>
+  <polygon points="960,340 460,900 1460,900" fill="none" stroke="url(#pyrLine)" stroke-width="1.5"/>
+  <polygon points="960,490 630,900 1290,900" fill="none" stroke="url(#pyrLine)" stroke-width="1.5"/>
+  <polygon points="960,640 800,900 1120,900" fill="none" stroke="url(#pyrLine)" stroke-width="1.5"/>
+</svg>

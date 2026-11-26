@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-16px); }
+      }
+      @keyframes floatReverse {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(14px) rotate(6deg); }
+      }
+      @keyframes pulseScale {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.07); }
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -120; }
+      }
+      @keyframes sliderMove1 {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(130px); }
+      }
+      @keyframes sliderMove2 {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-180px); }
+      }
+      @keyframes barPulse1 {
+        0%, 100% { width: 110px; opacity: 0.7; }
+        50% { width: 165px; opacity: 1; }
+      }
+      @keyframes barPulse2 {
+        0%, 100% { width: 140px; opacity: 0.45; }
+        50% { width: 95px; opacity: 0.85; }
+      }
+      @keyframes chartMorph {
+        0%, 100% { stroke-dashoffset: 0; }
+        50% { stroke-dashoffset: 45; }
+      }
+      @keyframes coinWave1 {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes coinWave2 {
+        0%, 100% { transform: translateY(-12px); }
+        50% { transform: translateY(12px); }
+      }
+      @keyframes coinWave3 {
+        0%, 100% { transform: translateY(6px); }
+        50% { transform: translateY(-22px); }
+      }
+      @keyframes nodeGlow {
+        0%, 100% { opacity: 0.45; transform: scale(0.96); }
+        50% { opacity: 1; transform: scale(1.04); }
+      }
+      @keyframes scanline {
+        0% { transform: translateY(0px); opacity: 0.15; }
+        50% { transform: translateY(180px); opacity: 0.55; }
+        100% { transform: translateY(0px); opacity: 0.15; }
+      }
+      .anim-float { animation: floatSlow 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .anim-float-rev { animation: floatReverse 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .anim-pulse { animation: pulseScale 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .anim-spin { animation: spinSlow 10s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .anim-spin-rev { animation: spinReverse 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .anim-dash { animation: dashFlow 2.4s linear infinite; }
+      .anim-slider-1 { animation: sliderMove1 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      .anim-slider-2 { animation: sliderMove2 4.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      .anim-coin-1 { animation: coinWave1 2.8s ease-in-out infinite; }
+      .anim-coin-2 { animation: coinWave2 3.2s ease-in-out infinite; }
+      .anim-coin-3 { animation: coinWave3 2.5s ease-in-out infinite; }
+      .anim-glow { animation: nodeGlow 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .anim-scan { animation: scanline 4.5s ease-in-out infinite; }
+    </style>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8e4df"/>
+      <stop offset="50%" stop-color="#ded9d2"/>
+      <stop offset="100%" stop-color="#d4cfc7"/>
+    </linearGradient>
+    <linearGradient id="darkCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18191c"/>
+      <stop offset="100%" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffb84d"/>
+      <stop offset="100%" stop-color="#ff7a1a"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f6ef7"/>
+      <stop offset="100%" stop-color="#2942c4"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f6f4f0" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+    <filter id="deepShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="30" stdDeviation="35" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Stone Editorial Background -->
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- WINDOW 1 (Top Left Bento Panel): E-Commerce UI System -->
+  <g transform="translate(60, -40)" filter="url(#softShadow)">
+    <rect width="460" height="310" rx="28" fill="url(#glassCard)"/>
+    <rect x="36" y="70" width="170" height="190" rx="18" fill="#111215"/>
+    <g class="anim-pulse">
+      <circle cx="121" cy="145" r="42" fill="url(#accentAmber)"/>
+      <circle cx="121" cy="145" r="52" stroke="#ffb84d" stroke-width="2" stroke-dasharray="18 10" fill="none" class="anim-spin"/>
+    </g>
+    <rect x="66" y="210" width="110" height="12" rx="6" fill="#ffffff" opacity="0.8">
+      <animate attributeName="width" values="70;115;70" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="234" y="76" width="180" height="20" rx="10" fill="#111215"/>
+    <rect x="234" y="112" width="140" height="12" rx="6" fill="#888888" opacity="0.5">
+      <animate attributeName="width" values="140;175;140" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="234" y="136" width="160" height="12" rx="6" fill="#888888" opacity="0.35">
+      <animate attributeName="width" values="160;110;160" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+    <g class="anim-float">
+      <rect x="234" y="185" width="186" height="64" rx="16" fill="#f0ede8"/>
+      <circle cx="270" cy="217" r="18" fill="#111215"/>
+      <path d="M264 217 l4 4 l9 -9" stroke="#ffb84d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="302" y="209" width="90" height="16" rx="8" fill="#111215"/>
+    </g>
+  </g>
+
+  <!-- WINDOW 2 (Top Center Bento Panel): Isometric Tactile Controls & Design System -->
+  <g transform="translate(560, -30)" filter="url(#softShadow)">
+    <rect width="780" height="300" rx="28" fill="#f7f5f0"/>
+    <g transform="translate(60, 35)">
+      <rect width="660" height="230" rx="22" fill="url(#darkCard)"/>
+      <!-- Animated Rotating 3D Ring & Sliders -->
+      <circle cx="140" cy="115" r="58" stroke="#ffb84d" stroke-width="14" fill="none" stroke-dasharray="220 140" class="anim-spin"/>
+      <circle cx="140" cy="115" r="42" stroke="#4f6ef7" stroke-width="4" fill="none" stroke-dasharray="80 90" class="anim-spin-rev"/>
+      <circle cx="140" cy="115" r="28" fill="#23252a"/>
+      <rect x="240" y="55" width="190" height="48" rx="14" fill="url(#accentAmber)">
+        <animate attributeName="width" values="190;135;190" dur="3.6s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="240" y="122" width="190" height="48" rx="14" fill="#2a2d35"/>
+      <g class="anim-slider-1">
+        <circle cx="268" cy="146" r="14" fill="#ff7a1a"/>
+      </g>
+      <rect x="465" y="55" width="145" height="115" rx="18" fill="#22242a" stroke="#363942" stroke-width="1.5"/>
+      <path d="M490 135 L518 102 L545 120 L585 78" stroke="#4f6ef7" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" class="anim-dash"/>
+      <circle cx="585" cy="78" r="8" fill="#ffb84d" class="anim-pulse"/>
+    </g>
+  </g>
+
+  <!-- WINDOW 3 (Top Right Bento Panel): AI Bot & CRM Automation Nodes -->
+  <g transform="translate(1380, -40)" filter="url(#softShadow)">
+    <rect width="480" height="310" rx="28" fill="url(#glassCard)"/>
+    <path d="M110 165 C190 165, 190 115, 270 115" stroke="#111215" stroke-width="3" fill="none" stroke-dasharray="10 8" class="anim-dash"/>
+    <path d="M110 165 C190 165, 190 215, 270 215" stroke="#ff7a1a" stroke-width="3" fill="none" stroke-dasharray="12 8" class="anim-dash"/>
+    <rect x="55" y="125" width="80" height="80" rx="22" fill="#111215"/>
+    <circle cx="95" cy="165" r="20" stroke="#ffb84d" stroke-width="4" stroke-dasharray="32 14" fill="none" class="anim-spin"/>
+    <g class="anim-float">
+      <rect x="260" y="80" width="165" height="68" rx="18" fill="#111215"/>
+      <circle cx="295" cy="114" r="14" fill="#4f6ef7" class="anim-pulse"/>
+      <rect x="322" y="106" width="80" height="16" rx="8" fill="#ffffff"/>
+    </g>
+    <g class="anim-float-rev">
+      <rect x="260" y="176" width="165" height="68" rx="18" fill="url(#accentAmber)"/>
+      <circle cx="295" cy="210" r="14" fill="#111215"/>
+      <rect x="322" y="202" width="80" height="16" rx="8" fill="#111215"/>
+    </g>
+  </g>
+
+  <!-- WINDOW 4 (Bottom Left Panel): Corporate & FinTech Card -->
+  <g transform="translate(60, 310)" filter="url(#softShadow)">
+    <rect width="460" height="820" rx="32" fill="#f5f2ec"/>
+    <text x="42" y="56" font-family="Manrope, sans-serif" font-size="16" font-weight="800" fill="#111215" letter-spacing="1">KOMA</text>
+    <rect x="310" y="34" width="110" height="34" rx="17" fill="url(#accentAmber)" class="anim-pulse"/>
+    <text x="365" y="56" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#111215" text-anchor="middle">Заявка</text>
+    <!-- Inner Animated Feature Card -->
+    <g transform="translate(46, 120)" filter="url(#softShadow)">
+      <g class="anim-float">
+        <rect width="260" height="330" rx="24" fill="#ffffff"/>
+        <text x="28" y="42" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#888888" letter-spacing="1.5">• E-COMMERCE &amp; FINTECH</text>
+        <circle cx="130" cy="175" r="78" fill="url(#accentAmber)" class="anim-pulse"/>
+        <circle cx="130" cy="175" r="62" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="28 14" stroke-opacity="0.75" fill="none" class="anim-spin"/>
+        <text x="130" y="188" font-family="Manrope, sans-serif" font-size="44" font-weight="800" fill="#111215" text-anchor="middle">UZ</text>
+        <rect x="40" y="280" width="180" height="14" rx="7" fill="#e8e4df"/>
+        <rect x="40" y="280" width="120" height="14" rx="7" fill="#ff7a1a">
+          <animate attributeName="width" values="60;180;60" dur="3.5s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+    </g>
+    <text x="46" y="545" font-family="Manrope, sans-serif" font-size="44" font-weight="600" fill="#111215" opacity="0.18">Web Systems</text>
+    <rect x="46" y="590" width="368" height="140" rx="22" fill="#111215"/>
+    <circle cx="370" cy="635" r="10" fill="#22c55e" class="anim-pulse"/>
+    <text x="76" y="648" font-family="Manrope, sans-serif" font-size="24" font-weight="600" fill="#ffffff">98 / 100 PageSpeed</text>
+    <text x="76" y="684" font-family="Manrope, sans-serif" font-size="16" fill="#999999">Чистая архитектура без конструкторов</text>
+  </g>
+
+  <!-- WINDOW 5 (Center Hero Showcase Panel): Flagship Website Presentation -->
+  <g transform="translate(560, 310)" filter="url(#deepShadow)">
+    <rect width="780" height="820" rx="32" fill="#ebe6de"/>
+    <!-- Floating Navigation Pill inside Mockup -->
+    <rect x="200" y="28" width="380" height="46" rx="23" fill="#ffffff"/>
+    <text x="225" y="57" font-family="Manrope, sans-serif" font-size="16" font-weight="800" fill="#111215">KOMA</text>
+    <text x="285" y="56" font-family="Manrope, sans-serif" font-size="13" font-weight="500" fill="#555555">Услуги</text>
+    <text x="350" y="56" font-family="Manrope, sans-serif" font-size="13" font-weight="500" fill="#555555">Кейсы</text>
+    <text x="415" y="56" font-family="Manrope, sans-serif" font-size="13" font-weight="500" fill="#555555">AI &amp; SEO</text>
+    <rect x="485" y="35" width="86" height="32" rx="16" fill="url(#accentAmber)"/>
+    <text x="528" y="56" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#111215" text-anchor="middle">Старт</text>
+
+    <!-- 3D Glossy Sphere / Amber Orb Centerpiece with Continuous Orbit & Levitation -->
+    <g transform="translate(390, 290)">
+      <!-- Outer Orbital Rings -->
+      <ellipse cx="0" cy="0" rx="195" ry="68" fill="none" stroke="#111215" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="14 10" transform="rotate(-18)" class="anim-dash"/>
+      <ellipse cx="0" cy="0" rx="170" ry="52" fill="none" stroke="#ff7a1a" stroke-opacity="0.35" stroke-width="2" transform="rotate(22)" class="anim-spin"/>
+      <!-- Levitating Sphere -->
+      <g class="anim-float">
+        <circle cx="0" cy="0" r="128" fill="url(#accentAmber)"/>
+        <ellipse cx="-35" cy="-42" rx="55" ry="32" transform="rotate(-25 -35 -42)" fill="#ffffff" opacity="0.5"/>
+        <circle cx="45" cy="48" r="70" fill="#d95300" opacity="0.25"/>
+      </g>
+      <!-- Floating Geometric Shards -->
+      <polygon points="-190,-80 -170,-95 -160,-70" fill="#ff7a1a" opacity="0.85" class="anim-float-rev"/>
+      <polygon points="185,-55 205,-70 198,-42" fill="#111215" opacity="0.7" class="anim-float"/>
+      <polygon points="-155,95 -135,110 -148,125" fill="#111215" opacity="0.6" class="anim-float"/>
+      <polygon points="160,85 182,98 168,118" fill="#ff7a1a" opacity="0.8" class="anim-float-rev"/>
+    </g>
+
+    <!-- Mockup Headline -->
+    <text x="390" y="485" font-family="Manrope, sans-serif" font-size="56" font-weight="600" fill="#111215" text-anchor="middle" letter-spacing="-1.5">Сайты уровня</text>
+    <text x="390" y="548" font-family="Manrope, sans-serif" font-size="56" font-weight="600" fill="#111215" text-anchor="middle" letter-spacing="-1.5">мировых студий</text>
+    <text x="390" y="600" font-family="Manrope, sans-serif" font-size="20" font-weight="400" fill="#55524d" text-anchor="middle">Разработка под ключ для лидеров рынка Узбекистана</text>
+
+    <g class="anim-pulse">
+      <rect x="285" y="635" width="210" height="58" rx="29" fill="#111215"/>
+      <circle cx="322" cy="664" r="6" fill="#ff7a1a"/>
+      <text x="402" y="671" font-family="Manrope, sans-serif" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">Showreel • Live</text>
+    </g>
+  </g>
+
+  <!-- WINDOW 6 (Bottom Right Panel): Dark Hardware / Server & Analytics Visualization -->
+  <g transform="translate(1380, 310)" filter="url(#softShadow)">
+    <rect width="480" height="820" rx="32" fill="#f5f2ec"/>
+    <text x="42" y="56" font-family="Manrope, sans-serif" font-size="16" font-weight="700" fill="#111215">AI &amp; AUTOMATION</text>
+    <g transform="translate(42, 110)">
+      <rect width="396" height="440" rx="26" fill="url(#darkCard)"/>
+      <!-- Glowing Cylinder Stack with Animated Scan & Rings -->
+      <g class="anim-float">
+        <ellipse cx="198" cy="145" rx="95" ry="34" fill="#252830" stroke="#ffb84d" stroke-width="2.5"/>
+        <path d="M103 145 v90 a95 34 0 0 0 190 0 v-90" fill="#1b1d24" stroke="#ffb84d" stroke-width="2"/>
+        <ellipse cx="198" cy="190" rx="95" ry="34" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-dasharray="16 10" class="anim-dash"/>
+      </g>
+      <!-- Floating Gold Coins / Tokens -->
+      <g class="anim-coin-1"><circle cx="110" cy="330" r="24" fill="url(#accentAmber)"/></g>
+      <g class="anim-coin-2"><circle cx="198" cy="310" r="28" fill="url(#accentAmber)"/></g>
+      <g class="anim-coin-3"><circle cx="286" cy="290" r="24" fill="url(#accentAmber)"/></g>
+      <rect x="56" y="375" width="284" height="32" rx="16" fill="#252830"/>
+      <g class="anim-slider-2">
+        <circle cx="290" cy="391" r="11" fill="#ff7a1a"/>
+      </g>
+    </g>
+    <rect x="42" y="585" width="396" height="145" rx="22" fill="#ffffff"/>
+    <circle cx="402" cy="635" r="8" fill="#22c55e" class="anim-pulse"/>
+    <text x="72" y="642" font-family="Manrope, sans-serif" font-size="22" font-weight="600" fill="#111215">CRM + AI Боты 24/7</text>
+    <text x="72" y="678" font-family="Manrope, sans-serif" font-size="16" fill="#666666">Автоматизация продаж и техподдержки</text>
+  </g>
+</svg>
