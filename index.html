@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png?v=koma2">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
@@ -31,46 +31,47 @@
     </div>
   </div>
 
-  <!-- [ANIMATION-02.1] Современный индикатор скролла: верхняя линия прогресса + плавающий HUD с радиальным кольцом и главами -->
+  <!-- [ANIMATION-02.1] Индикатор скролла в стиле Era Residence: вращающееся кольцо DIGITAL COMPANY вокруг логотипа KOMA + вертикальная шкала 00–100 + SCROLL -->
   <div id="anim-scroll-top-bar" class="ScrollTopBar" aria-hidden="true">
     <div class="ScrollTopBar__fill"></div>
   </div>
 
-  <aside id="anim-scroll-hud" class="ScrollHud -at-top" aria-label="Индикатор прогресса страницы">
-    <div class="ScrollHud__chapters" role="navigation" aria-label="Быстрый переход по разделам">
-      <div class="ScrollHud__label-wrap">
-        <span class="ScrollHud__index">01</span>
-        <span class="ScrollHud__sep">·</span>
-        <span class="ScrollHud__label">Главная</span>
-      </div>
-      <div class="ScrollHud__dots">
-        <button class="ScrollHud__dot -active" type="button" data-scroll-target="#top" data-chapter-index="01" data-chapter-label="Главная" aria-label="Перейти: Главная" title="Главная"></button>
-        <button class="ScrollHud__dot" type="button" data-scroll-target="#services" data-chapter-index="02" data-chapter-label="Услуги" aria-label="Перейти: Услуги" title="Услуги"></button>
-        <button class="ScrollHud__dot" type="button" data-scroll-target="#markets" data-chapter-index="03" data-chapter-label="Клиенты" aria-label="Перейти: Клиенты" title="Клиенты"></button>
-        <button class="ScrollHud__dot" type="button" data-scroll-target="#projects" data-chapter-index="04" data-chapter-label="Решения" aria-label="Перейти: Решения" title="Витрина решений"></button>
-        <button class="ScrollHud__dot" type="button" data-scroll-target="#standards" data-chapter-index="05" data-chapter-label="Этапы" aria-label="Перейти: Этапы" title="Этапы работы"></button>
-        <button class="ScrollHud__dot" type="button" data-scroll-target="#formats" data-chapter-index="06" data-chapter-label="Инструменты" aria-label="Перейти: Инструменты" title="Инструменты роста"></button>
-        <button class="ScrollHud__dot" type="button" data-scroll-target="#contact-form" data-chapter-index="07" data-chapter-label="Контакты" aria-label="Перейти: Контакты" title="Оставить заявку"></button>
+  <aside id="anim-scroll-hud" class="EraScroll -at-top" aria-label="Индикатор прокрутки страницы">
+    <a class="EraScroll__emblem" href="#top" aria-label="KOMA — Digital Company, на главную">
+      <svg class="EraScroll__ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <path id="koma-era-ring-path" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0" />
+        </defs>
+        <text class="EraScroll__ring-text">
+          <textPath href="#koma-era-ring-path" startOffset="2.5%" textLength="110" lengthAdjust="spacing">DIGITAL&#160;&#160;COMPANY</textPath>
+        </text>
+        <text class="EraScroll__ring-text">
+          <textPath href="#koma-era-ring-path" startOffset="52.5%" textLength="110" lengthAdjust="spacing">DIGITAL&#160;&#160;COMPANY</textPath>
+        </text>
+      </svg>
+      <span class="EraScroll__mark">
+        <img class="EraScroll__mark-img" src="assets/images/logo-koma.png?v=koma2" alt="KOMA" width="32" height="32">
+      </span>
+    </a>
+
+    <div class="EraScroll__bar-wrap">
+      <div class="EraScroll__bar" data-era-bar role="slider" tabindex="0" aria-label="Прогресс чтения страницы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="EraScroll__thumb" data-era-thumb>
+          <span class="EraScroll__count" data-era-label>00</span>
+        </div>
+        <div class="EraScroll__bar-fill" data-era-fill></div>
+        <div class="EraScroll__bar-track" data-era-track></div>
       </div>
     </div>
 
-    <button class="ScrollHud__ring-btn" type="button" aria-label="Прокрутить к следующему разделу" title="Листать вниз">
-      <svg class="ScrollHud__svg" viewBox="0 0 44 44" aria-hidden="true">
-        <defs>
-          <linearGradient id="koma-scroll-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff7a1a" />
-            <stop offset="100%" stop-color="#ffb84d" />
-          </linearGradient>
-        </defs>
-        <circle class="ScrollHud__track" cx="22" cy="22" r="18.5"></circle>
-        <circle class="ScrollHud__progress" cx="22" cy="22" r="18.5" stroke="url(#koma-scroll-grad)"></circle>
-      </svg>
-      <span class="ScrollHud__percent">0%</span>
-      <span class="ScrollHud__down" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M8 13l-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="ScrollHud__up" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L4.5 6.5M8 3l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="EraScroll__down" type="button" aria-label="Прокрутить вниз">
+      <span class="EraScroll__down-inner">
+        <span class="EraScroll__down-arrow" aria-hidden="true">
+          <svg viewBox="0 0 36 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.6 1.5C4.55 2.9 3.25 3.95 1.75 4.65V5.35C3.25 6.05 4.55 7.1 5.6 8.5H6.45C5.85 7.45 5.2 6.55 4.5 5.6H34.5V4.4H4.5C5.2 3.45 5.85 2.55 6.45 1.5H5.6Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="EraScroll__down-text">SCROLL</span>
       </span>
     </button>
   </aside>
@@ -964,26 +965,90 @@
     </section>
 
     <!-- ======================================================================
-         9. ИНСТРУМЕНТЫ РОСТА ПОСЛЕ ЗАПУСКА (.SummarySection -inverse -fill #formats)
+         9. ИНСТРУМЕНТЫ РОСТА ПОСЛЕ ЗАПУСКА (.SummarySection -inverse -fill -hor-pin #formats)
          ====================================================================== -->
-    <!-- [ANIMATION-12] Плавное появление 3-колоночной сетки инструментов роста (Formats / Insights Grid Reveal) -->
-    <section id="formats" class="SummarySection -inverse -fill">
+    <!-- [ANIMATION-12] Пин секции и горизонтальный скролл карточек инструментов роста при вертикальной прокрутке -->
+    <section id="formats" class="SummarySection -inverse -fill -hor-pin">
       <div class="fill"></div>
-      <div class="content">
-        <div class="Container -size-lg">
-          <div class="header-row">
-            <h2 class="header">Инструменты роста</h2>
-            <a class="CtaButton -inverse" href="#contact-form">
-              <span class="border"></span>
-              <span class="ripple"><span></span></span>
-              <span class="title"><span data-text="Подключить к проекту">Подключить к проекту</span></span>
-            </a>
+
+      <!-- Анимированный переход с чёрными объёмными тучами между светлым блоком и «Инструментами роста» (по референсу Era Residence) -->
+      <div class="CloudBridge" data-cloud-bridge aria-hidden="true">
+        <div class="CloudBridge__base"></div>
+        <div class="CloudBridge__layer -back" data-cloud-parallax="-28">
+          <div class="CloudBridge__track">
+            <div class="CloudBridge__list">
+              <img src="assets/images/clouds-dark-1.webp?v=2" alt="" width="1600" height="720" decoding="async">
+              <img src="assets/images/clouds-dark-2.webp?v=2" alt="" width="1440" height="620" decoding="async">
+              <img src="assets/images/clouds-dark-3.webp?v=2" alt="" width="1320" height="580" decoding="async">
+            </div>
+            <div class="CloudBridge__list" aria-hidden="true">
+              <img src="assets/images/clouds-dark-1.webp?v=2" alt="" width="1600" height="720" decoding="async">
+              <img src="assets/images/clouds-dark-2.webp?v=2" alt="" width="1440" height="620" decoding="async">
+              <img src="assets/images/clouds-dark-3.webp?v=2" alt="" width="1320" height="580" decoding="async">
+            </div>
           </div>
-          <div class="main">
-            <div id="anim-formats-grid" class="entries">
+        </div>
+        <div class="CloudBridge__layer -mid" data-cloud-parallax="-16">
+          <div class="CloudBridge__track">
+            <div class="CloudBridge__list">
+              <img src="assets/images/clouds-dark-2.webp?v=2" alt="" width="1440" height="620" decoding="async">
+              <img src="assets/images/clouds-dark-3.webp?v=2" alt="" width="1320" height="580" decoding="async">
+              <img src="assets/images/clouds-dark-1.webp?v=2" alt="" width="1600" height="720" decoding="async">
+            </div>
+            <div class="CloudBridge__list" aria-hidden="true">
+              <img src="assets/images/clouds-dark-2.webp?v=2" alt="" width="1440" height="620" decoding="async">
+              <img src="assets/images/clouds-dark-3.webp?v=2" alt="" width="1320" height="580" decoding="async">
+              <img src="assets/images/clouds-dark-1.webp?v=2" alt="" width="1600" height="720" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="CloudBridge__layer -front" data-cloud-parallax="-6">
+          <div class="CloudBridge__track">
+            <div class="CloudBridge__list">
+              <img src="assets/images/clouds-dark-3.webp?v=2" alt="" width="1320" height="580" decoding="async">
+              <img src="assets/images/clouds-dark-1.webp?v=2" alt="" width="1600" height="720" decoding="async">
+              <img src="assets/images/clouds-dark-2.webp?v=2" alt="" width="1440" height="620" decoding="async">
+            </div>
+            <div class="CloudBridge__list" aria-hidden="true">
+              <img src="assets/images/clouds-dark-3.webp?v=2" alt="" width="1320" height="580" decoding="async">
+              <img src="assets/images/clouds-dark-1.webp?v=2" alt="" width="1600" height="720" decoding="async">
+              <img src="assets/images/clouds-dark-2.webp?v=2" alt="" width="1440" height="620" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="FormatsPin" data-formats-pin>
+        <div class="FormatsPin__sticky" data-formats-sticky>
+          <div class="Container -size-lg">
+            <div class="header-row FormatsPin__head">
+              <div class="FormatsPin__title-group">
+                <h2 class="header">Инструменты роста</h2>
+                <div class="FormatsPin__meta">
+                  <span class="FormatsPin__counter" data-formats-counter>01 / 08</span>
+                  <div class="FormatsPin__arrows" aria-label="Навигация по карточкам">
+                    <button class="FormatsPin__arrow" type="button" data-formats-prev aria-label="Предыдущий инструмент" disabled>
+                      <svg viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="FormatsPin__arrow" type="button" data-formats-next aria-label="Следующий инструмент">
+                      <svg viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <a class="CtaButton -size-md -inverse" href="#contact-form">
+                <span class="border"></span>
+                <span class="ripple"><span></span></span>
+                <span class="title"><span data-text="Подключить к проекту">Подключить к проекту</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="FormatsPin__viewport" data-formats-viewport>
+            <div id="anim-formats-grid" class="entries FormatsPin__track" data-formats-track>
 
               <div class="entry">
-                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-cursor-icon="arrow-up-right">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: Умные AI-боты для Telegram, Instagram и сайта" data-cursor-icon="arrow-up-right">
                   <div class="thumbnail">
                     <img src="assets/images/format-01.webp?v=4" alt="Умные AI-боты для сайта, Telegram и Instagram" loading="lazy" width="900" height="900">
                   </div>
@@ -997,7 +1062,7 @@
               </div>
 
               <div class="entry">
-                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-cursor-icon="arrow-up-right">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: Интеграция с CRM и аналитический дашборд" data-cursor-icon="arrow-up-right">
                   <div class="thumbnail">
                     <img src="assets/images/format-02.webp?v=4" alt="Интеграция с CRM и аналитический дашборд руководителя" loading="lazy" width="900" height="900">
                   </div>
@@ -1011,7 +1076,7 @@
               </div>
 
               <div class="entry">
-                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-cursor-icon="arrow-up-right">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: Поисковое SEO-продвижение" data-cursor-icon="arrow-up-right">
                   <div class="thumbnail">
                     <img src="assets/images/format-03.webp?v=4" alt="Поисковое SEO-продвижение по Ташкенту и Узбекистану" loading="lazy" width="900" height="900">
                   </div>
@@ -1024,6 +1089,82 @@
                 </a>
               </div>
 
+              <div class="entry">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: Создание AI-видеоаватаров" data-cursor-icon="arrow-up-right">
+                  <div class="thumbnail">
+                    <img src="assets/images/format-04.svg?v=2" alt="Создание реалистичных AI-видеоаватаров для бизнеса" loading="lazy" width="900" height="900">
+                  </div>
+                  <div class="category">Инструмент 04 • Цифровые спикеры и контент</div>
+                  <h3 class="title">Создание реалистичных AI‑видеоаватаров</h3>
+                  <p class="desc">
+                    Создаём цифрового двойника руководителя или виртуального амбассадора бренда: аватар с естественной мимикой и голосом озвучивает новости, презентации и экспертные ролики на русском и узбекском языках без студийных съёмок.
+                  </p>
+                  <div class="date">Десятки экспертных видео в месяц без камеры, дублей и выгорания спикера</div>
+                </a>
+              </div>
+
+              <div class="entry">
+                <a class="Entry -sm" href="#contact-form" data-select-service="Индивидуальная разработка" data-select-note="Интересует подключение: Удалённый цифровой офис для контроля эффективности сотрудников" data-cursor-icon="arrow-up-right">
+                  <div class="thumbnail">
+                    <img src="assets/images/format-05.svg?v=2" alt="Удалённый цифровой офис и контроль эффективности работы сотрудников" loading="lazy" width="900" height="900">
+                  </div>
+                  <div class="category">Инструмент 05 • Прозрачность команды и KPI</div>
+                  <h3 class="title">Удалённый офис для контроля эффективности сотрудников</h3>
+                  <p class="desc">
+                    Разворачиваем единое цифровое пространство с учётом активного времени, трекингом задач, автоматическими отчётами и дашбордом продуктивности — чтобы вы видели реальную загрузку каждого сотрудника в офисе и на удалёнке.
+                  </p>
+                  <div class="date">Объективная картина дисциплины, сроков и KPI всей команды на одном экране</div>
+                </a>
+              </div>
+
+              <div class="entry">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: ИИ-прослушка звонков и анализ работы отдела продаж" data-cursor-icon="arrow-up-right">
+                  <div class="thumbnail">
+                    <img src="assets/images/format-06.svg?v=2" alt="Инструменты анализа отдела продаж: автоматическая прослушка и разбор звонков" loading="lazy" width="900" height="900">
+                  </div>
+                  <div class="category">Инструмент 06 • ИИ‑контроль качества продаж</div>
+                  <h3 class="title">Анализ отдела продаж и автопрослушка звонков</h3>
+                  <p class="desc">
+                    Подключаем автоматическую запись, транскрибацию и нейросетевой разбор 100% звонков менеджеров: система находит слитые лиды, проверяет соблюдение скриптов и подсвечивает точки роста конверсии прямо в CRM.
+                  </p>
+                  <div class="date">Анализ каждого разговора вместо выборочной ручной проверки РОПом</div>
+                </a>
+              </div>
+
+              <div class="entry">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: Комплексное SMM-продвижение" data-cursor-icon="arrow-up-right">
+                  <div class="thumbnail">
+                    <img src="assets/images/format-07.svg?v=2" alt="Комплексное SMM-продвижение в Instagram и Telegram" loading="lazy" width="900" height="900">
+                  </div>
+                  <div class="category">Инструмент 07 • Соцсети и узнаваемость бренда</div>
+                  <h3 class="title">Комплексное SMM‑продвижение для бизнеса</h3>
+                  <p class="desc">
+                    Выстраиваем системный маркетинг в Instagram и Telegram под рынок Узбекистана: контент‑стратегия, визуальная упаковка профиля, регулярный постинг, прогревы и воронки, превращающие подписчиков в обращения.
+                  </p>
+                  <div class="date">Сильный образ компании в соцсетях и стабильный прогрев аудитории</div>
+                </a>
+              </div>
+
+              <div class="entry">
+                <a class="Entry -sm" href="#contact-form" data-select-service="SEO / AI-боты / Автоматизация" data-select-note="Интересует подключение: Создание видеокреативов для рекламы и контента" data-cursor-icon="arrow-up-right">
+                  <div class="thumbnail">
+                    <img src="assets/images/format-08.svg?v=2" alt="Создание видеокреативов для таргетированной рекламы и контента" loading="lazy" width="900" height="900">
+                  </div>
+                  <div class="category">Инструмент 08 • Performance‑продакшн и Reels</div>
+                  <h3 class="title">Создание видеокреативов для рекламы и контента</h3>
+                  <p class="desc">
+                    Разрабатываем цепляющие рекламные ролики, динамичные Reels, Shorts и моушн‑креативы с сильным хуком с первых секунд — специально под таргетированную рекламу, запуск продуктов и органический охват.
+                  </p>
+                  <div class="date">Высокий CTR в рекламе и удержание внимания с первых 3 секунд</div>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="Container -size-lg">
+            <div class="FormatsPin__progress" aria-hidden="true">
+              <div class="FormatsPin__progress-fill" data-formats-progress></div>
             </div>
           </div>
         </div>
@@ -1323,6 +1464,6 @@
 
   </main>
 
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=19"></script>
 </body>
 </html>

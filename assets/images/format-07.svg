@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <radialGradient id="bg7" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#351434"/>
+      <stop offset="56%" stop-color="#0c0c15"/>
+      <stop offset="100%" stop-color="#06070c"/>
+    </radialGradient>
+    <linearGradient id="smm7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="glass7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="900" fill="url(#bg7)"/>
+
+  <!-- Social Feed Mobile Mockup -->
+  <rect x="255" y="156" width="390" height="516" rx="42" fill="url(#glass7)" stroke="rgba(236,72,153,0.45)" stroke-width="2.2"/>
+  <rect x="392" y="180" width="116" height="10" rx="5" fill="rgba(255,255,255,0.22)"/>
+
+  <!-- Profile Header -->
+  <circle cx="330" cy="246" r="32" fill="url(#smm7)"/>
+  <rect x="380" y="226" width="170" height="16" rx="8" fill="#ffffff" opacity="0.9"/>
+  <rect x="380" y="254" width="120" height="12" rx="6" fill="#f472b6" opacity="0.75"/>
+
+  <!-- 3x2 Content Grid Preview -->
+  <g transform="translate(290, 304)">
+    <rect x="0" y="0" width="98" height="120" rx="16" fill="#181326" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="111" y="0" width="98" height="120" rx="16" fill="url(#smm7)" opacity="0.85"/>
+    <rect x="222" y="0" width="98" height="120" rx="16" fill="#181326" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="134" width="98" height="120" rx="16" fill="#181326" stroke="#ec4899" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="111" y="134" width="98" height="120" rx="16" fill="#181326" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="222" y="134" width="98" height="120" rx="16" fill="url(#smm7)" opacity="0.65"/>
+  </g>
+
+  <!-- Floating Reach Card Left -->
+  <g transform="translate(106, 336)">
+    <rect width="196" height="114" rx="22" fill="#0d0e18" stroke="#ec4899" stroke-opacity="0.6" stroke-width="1.8"/>
+    <text x="26" y="46" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="700" fill="#f9a8d4">ОХВАТ И ЛИДЫ</text>
+    <text x="26" y="88" font-family="Manrope, Arial, sans-serif" font-size="32" font-weight="800" fill="#ffffff">+340%</text>
+  </g>
+
+  <!-- Floating Engagement Card Right -->
+  <g transform="translate(598, 430)">
+    <rect width="204" height="114" rx="22" fill="#0d0e18" stroke="#a855f7" stroke-opacity="0.6" stroke-width="1.8"/>
+    <text x="26" y="46" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="700" fill="#d8b4fe">ВОРОНКА В DIRECT</text>
+    <text x="26" y="86" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Instagram • TG</text>
+  </g>
+
+  <!-- Top pill -->
+  <rect x="44" y="42" width="430" height="56" rx="28" fill="#0b0d15" stroke="#ec4899" stroke-opacity="0.75" stroke-width="1.8"/>
+  <circle cx="74" cy="70" r="9" fill="#ec4899"/>
+  <text x="96" y="76" font-family="Manrope, Arial, sans-serif" font-size="17" font-weight="800" fill="#ffffff" letter-spacing="0.6">SMM-СТРАТЕГИЯ • INSTAGRAM / TELEGRAM</text>
+
+  <!-- Bottom glass metric card -->
+  <rect x="44" y="742" width="812" height="116" rx="28" fill="#0b0d15" stroke="rgba(255,255,255,0.65)" stroke-width="1.8"/>
+  <text x="76" y="792" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="800" fill="#f472b6">Системный SMM для бизнеса</text>
+  <text x="76" y="826" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="500" fill="#b4bcd0">Контент, визуальная упаковка и заявки из соцсетей</text>
+  <rect x="610" y="770" width="216" height="60" rx="30" fill="#1a0e1b" stroke="#ec4899" stroke-width="1.8"/>
+  <text x="718" y="806" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="800" fill="#f9a8d4" text-anchor="middle">SMM под ключ</text>
+</svg>

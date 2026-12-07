@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectCardPreviews();
   initElasticDividers();
   initClientsToggle();
+  initCloudBridgeParallax();
+  initFormatsHorizontalScroll();
   initShowreelModal();
   initServiceSelectorLinks();
   initLeadForm();
@@ -851,16 +853,32 @@ function initServiceSelectorLinks() {
   serviceTriggers.forEach((btn) => {
     btn.addEventListener('click', () => {
       const serviceValue = btn.getAttribute('data-select-service');
-      if (!serviceValue) return;
+      if (serviceValue) {
+        const radio = document.querySelector(
+          `#lead-form input[name="service_type"][value="${serviceValue}"]`
+        );
+        if (radio) {
+          radio.checked = true;
+        }
+      }
 
-      const radio = document.querySelector(
-        `#lead-form input[name="service_type"][value="${serviceValue}"]`
-      );
-      if (radio) {
-        radio.checked = true;
+      const noteValue = btn.getAttribute('data-select-note');
+      if (noteValue) {
+        const msgField = document.getElementById('client_message');
+        if (msgField && (!msgField.value.trim() || msgField.dataset.autofilled === 'true')) {
+          msgField.value = noteValue;
+          msgField.dataset.autofilled = 'true';
+        }
       }
     });
   });
+
+  const msgField = document.getElementById('client_message');
+  if (msgField) {
+    msgField.addEventListener('input', () => {
+      msgField.dataset.autofilled = 'false';
+    });
+  }
 }
 
 /* ==========================================================================
@@ -901,7 +919,7 @@ function escapeHtml(str) {
 }
 
 /* ==========================================================================
-   11. СОВРЕМЕННЫЙ ИНДИКАТОР СКРОЛЛА (.ScrollTopBar + .ScrollHud)
+   11. ИНДИКАТОР СКРОЛЛА В СТИЛЕ ERA RESIDENCE (.EraScroll + .ScrollTopBar)
    ========================================================================== */
 function initScrollIndicator() {
   const topBar = document.getElementById('anim-scroll-top-bar');
@@ -909,52 +927,90 @@ function initScrollIndicator() {
   const hud = document.getElementById('anim-scroll-hud');
   if (!topBar && !hud) return;
 
-  const progressCircle = hud ? hud.querySelector('.ScrollHud__progress') : null;
-  const percentEl = hud ? hud.querySelector('.ScrollHud__percent') : null;
-  const ringBtn = hud ? hud.querySelector('.ScrollHud__ring-btn') : null;
-  const indexEl = hud ? hud.querySelector('.ScrollHud__index') : null;
-  const labelEl = hud ? hud.querySelector('.ScrollHud__label') : null;
-  const dotBtns = hud ? Array.from(hud.querySelectorAll('.ScrollHud__dot')) : [];
+  const ringSvg = hud ? hud.querySelector('.EraScroll__ring') : null;
+  const barEl = hud ? hud.querySelector('[data-era-bar]') : null;
+  const countEl = hud ? hud.querySelector('[data-era-label]') : null;
+  const downBtn = hud ? hud.querySelector('.EraScroll__down') : null;
 
-  const radius = 18.5;
-  const circumference = 2 * Math.PI * radius;
-  if (progressCircle) {
-    progressCircle.style.strokeDasharray = `${circumference.toFixed(2)}`;
-    progressCircle.style.strokeDashoffset = `${circumference.toFixed(2)}`;
-  }
+  // Секции с собственным непрозрачным фоном в порядке наложения (DOM paint order)
+  const themedSections = [
+    { el: document.getElementById('projects'), dark: true },
+    { el: document.getElementById('standards'), dark: false },
+    { el: document.getElementById('formats'), dark: true },
+    { el: document.getElementById('faq'), dark: true },
+    { el: document.getElementById('contact-form'), dark: true },
+    { el: document.querySelector('.Footer'), dark: true }
+  ].filter((item) => Boolean(item.el));
 
-  const chapters = dotBtns
-    .map((btn) => {
-      const sel = btn.getAttribute('data-scroll-target');
-      const el = sel ? document.querySelector(sel) : null;
-      if (!el) return null;
-      return {
-        btn,
-        el,
-        index: btn.getAttribute('data-chapter-index') || '01',
-        label: btn.getAttribute('data-chapter-label') || ''
-      };
-    })
-    .filter(Boolean);
-
-  const darkSections = Array.from(
-    document.querySelectorAll('.SummarySection.-inverse, .FaqSection.-inverse, .Footer')
-  );
+  const prefersReducedMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
 
   let targetP = 0;
   let currentP = 0;
-  let rafId = null;
-  let activeChapter = chapters[0] || null;
-  let isHoveringDots = false;
+  let progressRafId = null;
 
-  function renderLabel(indexText, labelText) {
-    if (indexEl) indexEl.textContent = indexText;
-    if (labelEl && labelEl.textContent !== labelText) {
-      labelEl.textContent = labelText;
+  // Физика вращения кругового текста DIGITAL COMPANY (как на era-residence.com)
+  const BASE_SPIN_SPEED = 28; // градусов в секунду
+  let spinDir = 1;
+  let targetSpinSpeed = BASE_SPIN_SPEED;
+  let currentSpinSpeed = BASE_SPIN_SPEED;
+  let ringRotation = 0;
+  let lastFrameTime = performance.now();
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
+  let lastScrollTime = performance.now();
+  let spinDecayTimer = null;
+
+  function isViewportYOnDark(viewportY) {
+    for (let i = themedSections.length - 1; i >= 0; i -= 1) {
+      const sec = themedSections[i];
+      const fillEl = sec.el.querySelector(':scope > .fill') || sec.el;
+      const r = fillEl.getBoundingClientRect();
+      if (viewportY >= r.top + 6 && viewportY <= r.bottom) {
+        return sec.dark;
+      }
+    }
+    return false;
+  }
+
+  function updateThemes() {
+    if (topBar && window.innerWidth < 1024) {
+      topBar.classList.toggle('-on-dark', isViewportYOnDark(4));
+    }
+  }
+
+  function applyProgress(p) {
+    const clamped = Math.min(1, Math.max(0, p));
+    const pctFloat = (clamped * 100).toFixed(3);
+    const pctInt = Math.round(clamped * 100);
+
+    if (topFill) {
+      topFill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+    }
+    if (barEl) {
+      barEl.style.setProperty('--era-progress', `${pctFloat}%`);
+      barEl.setAttribute('aria-valuenow', String(pctInt));
+    }
+    if (countEl) {
+      countEl.textContent = String(pctInt).padStart(2, '0');
+    }
+  }
+
+  function tickProgress() {
+    const diff = targetP - currentP;
+    if (Math.abs(diff) > 0.0004) {
+      currentP += diff * 0.22;
+      applyProgress(currentP);
+      progressRafId = requestAnimationFrame(tickProgress);
+    } else {
+      currentP = targetP;
+      applyProgress(currentP);
+      progressRafId = null;
     }
   }
 
   function updateMetrics() {
+    const now = performance.now();
     const scrollY = window.scrollY || window.pageYOffset || 0;
     const docHeight = Math.max(
       document.documentElement.scrollHeight,
@@ -964,129 +1020,153 @@ function initScrollIndicator() {
     const maxScroll = Math.max(1, docHeight - winHeight);
     targetP = Math.min(1, Math.max(0, scrollY / maxScroll));
 
+    // Реакция скорости и направления вращения кольца на скорость скролла
+    const dy = scrollY - lastScrollY;
+    const dtMs = Math.max(8, now - lastScrollTime);
+    if (Math.abs(dy) > 0.5) {
+      spinDir = dy > 0 ? 1 : -1;
+      const velPxPerSec = Math.abs(dy) / (dtMs / 1000);
+      const boost = Math.min(280, velPxPerSec * 0.11);
+      targetSpinSpeed = spinDir * (BASE_SPIN_SPEED + boost);
+
+      clearTimeout(spinDecayTimer);
+      spinDecayTimer = setTimeout(() => {
+        targetSpinSpeed = spinDir * BASE_SPIN_SPEED;
+      }, 110);
+    }
+    lastScrollY = scrollY;
+    lastScrollTime = now;
+
     if (hud) {
       const atTop = scrollY < 60;
       const atEnd = targetP >= 0.96 && !atTop;
       hud.classList.toggle('-at-top', atTop);
       hud.classList.toggle('-at-end', atEnd);
 
-      if (ringBtn) {
-        ringBtn.setAttribute(
+      if (downBtn) {
+        downBtn.setAttribute(
           'aria-label',
-          atTop ? 'Прокрутить к следующему разделу' : 'Наверх страницы'
+          atEnd ? 'Наверх страницы' : 'Прокрутить вниз'
         );
-        ringBtn.setAttribute('title', atTop ? 'Листать вниз' : 'Наверх страницы');
       }
     }
 
-    // Определяем активную главу страницы
-    if (chapters.length) {
-      const probeY = scrollY + winHeight * 0.42;
-      let matched = chapters[0];
-      for (const ch of chapters) {
-        const rect = ch.el.getBoundingClientRect();
-        const absTop = rect.top + scrollY;
-        if (probeY >= absTop) {
-          matched = ch;
-        }
-      }
-      if (targetP >= 0.96) {
-        matched = chapters[chapters.length - 1];
-      }
-      if (matched !== activeChapter) {
-        activeChapter = matched;
-        chapters.forEach((ch) => {
-          ch.btn.classList.toggle('-active', ch === activeChapter);
-        });
-        if (!isHoveringDots && activeChapter) {
-          renderLabel(activeChapter.index, activeChapter.label);
-        }
-      }
-    }
+    updateThemes();
 
-    // Определяем, находится ли верхняя полоса или HUD над тёмной секцией
-    let topOnDark = false;
-    let hudOnDark = false;
-    const hudProbeY = scrollY + winHeight - 45;
-    const topProbeY = scrollY + 6;
-
-    for (const sec of darkSections) {
-      const r = sec.getBoundingClientRect();
-      const sTop = r.top + scrollY;
-      const sBot = r.bottom + scrollY;
-      if (topProbeY >= sTop && topProbeY <= sBot) topOnDark = true;
-      if (hudProbeY >= sTop && hudProbeY <= sBot) hudOnDark = true;
-    }
-
-    if (topBar) topBar.classList.toggle('-on-dark', topOnDark);
-    if (hud) hud.classList.toggle('-on-dark', hudOnDark);
-
-    if (!rafId) {
-      rafId = requestAnimationFrame(tick);
+    if (!progressRafId) {
+      progressRafId = requestAnimationFrame(tickProgress);
     }
   }
 
-  function applyProgress(p) {
-    if (topFill) {
-      topFill.style.transform = `scaleX(${p.toFixed(4)})`;
+  // Непрерывный 60fps-цикл вращения круговой надписи DIGITAL COMPANY
+  function spinLoop(now) {
+    const dt = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
+    lastFrameTime = now;
+
+    if (ringSvg && !prefersReducedMotion && window.innerWidth >= 1024 && !document.hidden) {
+      const blend = 1 - Math.exp(-dt * 7.5);
+      currentSpinSpeed += (targetSpinSpeed - currentSpinSpeed) * blend;
+      ringRotation = (ringRotation + currentSpinSpeed * dt) % 360;
+      ringSvg.style.transform = `rotate(${ringRotation.toFixed(2)}deg)`;
     }
-    if (progressCircle) {
-      const offset = circumference * (1 - p);
-      progressCircle.style.strokeDashoffset = `${offset.toFixed(2)}`;
-    }
-    if (percentEl) {
-      percentEl.textContent = `${Math.round(p * 100)}%`;
-    }
+
+    requestAnimationFrame(spinLoop);
   }
 
-  function tick() {
-    const diff = targetP - currentP;
-    if (Math.abs(diff) > 0.0005) {
-      currentP += diff * 0.2;
-      applyProgress(currentP);
-      rafId = requestAnimationFrame(tick);
-    } else {
-      currentP = targetP;
-      applyProgress(currentP);
-      rafId = null;
-    }
+  if (ringSvg && !prefersReducedMotion) {
+    requestAnimationFrame((t) => {
+      lastFrameTime = t;
+      requestAnimationFrame(spinLoop);
+    });
   }
 
-  // Навигация по точкам глав и превью названия при наведении
-  chapters.forEach((ch) => {
-    ch.btn.addEventListener('mouseenter', () => {
-      isHoveringDots = true;
-      renderLabel(ch.index, ch.label);
+  // Перетаскивание и клик по вертикальной шкале 00–100 (как на era-residence.com)
+  if (barEl) {
+    let isDragging = false;
+
+    const scrollToBarPointer = (clientY, smooth) => {
+      const rect = barEl.getBoundingClientRect();
+      if (!rect.height) return;
+      const ratio = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+      const maxScroll = Math.max(
+        0,
+        Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) -
+          window.innerHeight
+      );
+      window.scrollTo({
+        top: ratio * maxScroll,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    };
+
+    barEl.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      barEl.classList.add('is-dragging');
+      if (barEl.setPointerCapture) {
+        try {
+          barEl.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+      scrollToBarPointer(e.clientY, false);
     });
 
-    ch.btn.addEventListener('mouseleave', () => {
-      isHoveringDots = false;
-      if (activeChapter) {
-        renderLabel(activeChapter.index, activeChapter.label);
-      }
+    barEl.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      scrollToBarPointer(e.clientY, false);
     });
 
-    ch.btn.addEventListener('click', () => {
-      if (ch.el.id === 'top') {
+    const stopDragging = (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      barEl.classList.remove('is-dragging');
+      if (e && barEl.releasePointerCapture) {
+        try {
+          barEl.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+    };
+
+    barEl.addEventListener('pointerup', stopDragging);
+    barEl.addEventListener('pointercancel', stopDragging);
+
+    barEl.addEventListener('keydown', (e) => {
+      const maxScroll = Math.max(
+        0,
+        Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) -
+          window.innerHeight
+      );
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        window.scrollBy({ top: window.innerHeight * 0.25, behavior: 'smooth' });
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        window.scrollBy({ top: -window.innerHeight * 0.25, behavior: 'smooth' });
+      } else if (e.key === 'Home') {
+        e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        window.scrollTo({ top: maxScroll, behavior: 'smooth' });
       }
     });
-  });
+  }
 
-  // Клик по кольцу: на первом экране листает вниз, дальше возвращает наверх
-  if (ringBtn) {
-    ringBtn.addEventListener('click', () => {
+  // Клик по нижнему указателю SCROLL: листает вниз (или наверх в самом конце страницы)
+  if (downBtn) {
+    downBtn.addEventListener('click', () => {
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      if (scrollY < 60) {
+      if (targetP >= 0.95 && scrollY > 100) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (scrollY < 80) {
         const nextSection =
           document.getElementById('showreel') || document.getElementById('services');
         if (nextSection) {
           nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
         }
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
       }
     });
   }
@@ -1094,4 +1174,212 @@ function initScrollIndicator() {
   window.addEventListener('scroll', updateMetrics, { passive: true });
   window.addEventListener('resize', updateMetrics);
   updateMetrics();
+}
+
+/* ==========================================================================
+   11.5. ПАРАЛЛАКС ПЕРЕХОДА С ЧЁРНЫМИ ТУЧАМИ (.CloudBridge)
+   ========================================================================== */
+function initCloudBridgeParallax() {
+  const bridge = document.querySelector('[data-cloud-bridge]');
+  if (!bridge) return;
+  if (
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  const layers = Array.from(bridge.querySelectorAll('[data-cloud-parallax]')).map(
+    (el) => ({
+      el,
+      shift: parseFloat(el.getAttribute('data-cloud-parallax') || '0')
+    })
+  );
+  if (!layers.length) return;
+
+  function updateCloudParallax() {
+    const rect = bridge.getBoundingClientRect();
+    const winH = window.innerHeight || 1;
+    if (rect.bottom < -120 || rect.top > winH + 120) return;
+
+    // От 0 (внизу экрана) до 1 (вверху экрана)
+    const p = Math.min(1, Math.max(0, 1 - rect.top / winH));
+    for (const layer of layers) {
+      const y = (p - 0.5) * 2 * layer.shift;
+      layer.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+    }
+  }
+
+  window.addEventListener('scroll', updateCloudParallax, { passive: true });
+  window.addEventListener('resize', updateCloudParallax);
+  updateCloudParallax();
+}
+
+/* ==========================================================================
+   12. ГОРИЗОНТАЛЬНЫЙ ПИН-СКРОЛЛ БЛОКА «ИНСТРУМЕНТЫ РОСТА» (#formats)
+   ========================================================================== */
+function initFormatsHorizontalScroll() {
+  const pinEl = document.querySelector('[data-formats-pin]');
+  const stickyEl = document.querySelector('[data-formats-sticky]');
+  const viewportEl = document.querySelector('[data-formats-viewport]');
+  const trackEl = document.querySelector('[data-formats-track]');
+  if (!pinEl || !stickyEl || !viewportEl || !trackEl) return;
+
+  if (
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  const cards = Array.from(trackEl.querySelectorAll('.entry'));
+  const totalCards = cards.length || 1;
+  const counterEl = pinEl.querySelector('[data-formats-counter]');
+  const progressFill = pinEl.querySelector('[data-formats-progress]');
+  const prevBtn = pinEl.querySelector('[data-formats-prev]');
+  const nextBtn = pinEl.querySelector('[data-formats-next]');
+
+  let maxTranslate = 0;
+  let targetX = 0;
+  let currentX = 0;
+  let targetProgress = 0;
+  let rafId = null;
+  let activeIndex = 0;
+
+  const HOLD_START = 0.04;
+  const HOLD_END = 0.96;
+
+  function formatCounter(idx) {
+    const cur = String(idx + 1).padStart(2, '0');
+    const tot = String(totalCards).padStart(2, '0');
+    return `${cur} / ${tot}`;
+  }
+
+  function recalcLayout() {
+    const viewW = viewportEl.clientWidth || window.innerWidth;
+    const trackW = trackEl.scrollWidth;
+    maxTranslate = Math.max(0, trackW - viewW);
+
+    const stickyH = stickyEl.offsetHeight || window.innerHeight;
+    // Длина вертикального хода страницы = высота экрана + горизонтальный путь с мягким буфером
+    const runwayH = Math.round(stickyH + maxTranslate * 1.06 + 160);
+    pinEl.style.height = `${runwayH}px`;
+
+    onScrollUpdate(true);
+  }
+
+  function renderFrame() {
+    const diff = targetX - currentX;
+    if (Math.abs(diff) > 0.25) {
+      currentX += diff * 0.2;
+      trackEl.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+      rafId = requestAnimationFrame(renderFrame);
+    } else {
+      currentX = targetX;
+      trackEl.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+      rafId = null;
+    }
+
+    const p = maxTranslate > 0 ? currentX / maxTranslate : targetProgress;
+    if (progressFill) {
+      progressFill.style.transform = `scaleX(${Math.min(1, Math.max(0, p)).toFixed(4)})`;
+    }
+
+    const idx = Math.min(
+      totalCards - 1,
+      Math.max(0, Math.round(p * (totalCards - 1)))
+    );
+    if (idx !== activeIndex) {
+      activeIndex = idx;
+      if (counterEl) {
+        counterEl.textContent = formatCounter(activeIndex);
+      }
+    }
+    if (prevBtn) prevBtn.disabled = p <= 0.01;
+    if (nextBtn) nextBtn.disabled = p >= 0.99;
+  }
+
+  function onScrollUpdate(immediate) {
+    const rect = pinEl.getBoundingClientRect();
+    const stickyH = stickyEl.offsetHeight || window.innerHeight;
+    const scrollable = Math.max(1, pinEl.offsetHeight - stickyH);
+
+    const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
+    if (raw <= HOLD_START) {
+      targetProgress = 0;
+    } else if (raw >= HOLD_END) {
+      targetProgress = 1;
+    } else {
+      targetProgress = (raw - HOLD_START) / (HOLD_END - HOLD_START);
+    }
+
+    targetX = targetProgress * maxTranslate;
+
+    if (immediate) {
+      currentX = targetX;
+      trackEl.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+      if (progressFill) {
+        progressFill.style.transform = `scaleX(${targetProgress.toFixed(4)})`;
+      }
+      activeIndex = Math.min(
+        totalCards - 1,
+        Math.max(0, Math.round(targetProgress * (totalCards - 1)))
+      );
+      if (counterEl) {
+        counterEl.textContent = formatCounter(activeIndex);
+      }
+      if (prevBtn) prevBtn.disabled = targetProgress <= 0.01;
+      if (nextBtn) nextBtn.disabled = targetProgress >= 0.99;
+      return;
+    }
+
+    if (!rafId) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  function scrollToCardIndex(nextIdx) {
+    const clampedIdx = Math.min(totalCards - 1, Math.max(0, nextIdx));
+    const desiredTrackP =
+      totalCards > 1 ? clampedIdx / (totalCards - 1) : 0;
+    const desiredRaw =
+      HOLD_START + desiredTrackP * (HOLD_END - HOLD_START);
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const pinTopAbs = pinEl.getBoundingClientRect().top + scrollY;
+    const stickyH = stickyEl.offsetHeight || window.innerHeight;
+    const scrollable = Math.max(1, pinEl.offsetHeight - stickyH);
+
+    window.scrollTo({
+      top: pinTopAbs + desiredRaw * scrollable,
+      behavior: 'smooth'
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      scrollToCardIndex(activeIndex - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      scrollToCardIndex(activeIndex + 1);
+    });
+  }
+
+  if (counterEl) {
+    counterEl.textContent = formatCounter(0);
+  }
+
+  window.addEventListener('scroll', () => onScrollUpdate(false), { passive: true });
+  window.addEventListener('resize', recalcLayout);
+  window.addEventListener('load', recalcLayout);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => recalcLayout());
+    ro.observe(trackEl);
+  }
+
+  recalcLayout();
 }

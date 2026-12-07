@@ -2453,7 +2453,368 @@ svg {
 @media (min-width: 768px) {
   .SummarySection .entries {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.4rem;
+    gap: 5.6rem 2.4rem;
+  }
+}
+
+/* Горизонтальный пин-скролл секции «Инструменты роста» (#formats.-hor-pin) */
+#standards:has(+ #formats) {
+  padding-bottom: 20rem;
+}
+
+#standards:has(+ #formats) > .content {
+  position: relative;
+  z-index: 6;
+}
+
+@media (min-width: 768px) {
+  #standards:has(+ #formats) {
+    padding-bottom: 34rem;
+  }
+}
+
+.SummarySection.-hor-pin.-fill {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#formats.SummarySection.-hor-pin > .fill {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* Многослойный переход с чёрными объёмными тучами (Era Residence Cloud Bridge) */
+.CloudBridge {
+  --cloud-bridge-h: clamp(220px, 27vw, 390px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--cloud-bridge-h) * -1 + 4px);
+  height: var(--cloud-bridge-h);
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.CloudBridge__base {
+  position: absolute;
+  inset: 24% 0 -6px 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.16) 22%,
+    rgba(0, 0, 0, 0.56) 50%,
+    rgba(0, 0, 0, 0.9) 74%,
+    #000000 90%,
+    #000000 100%
+  );
+}
+
+.CloudBridge__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  will-change: transform;
+}
+
+.CloudBridge__layer.-back {
+  top: -12%;
+  height: 112%;
+  z-index: 2;
+  opacity: 0.96;
+}
+
+.CloudBridge__layer.-mid {
+  top: -2%;
+  height: 108%;
+  z-index: 3;
+  opacity: 0.98;
+}
+
+.CloudBridge__layer.-front {
+  top: 6%;
+  height: 106%;
+  z-index: 4;
+  opacity: 0.95;
+}
+
+.CloudBridge__track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.CloudBridge__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 100%;
+}
+
+.CloudBridge__list img {
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  margin-right: clamp(-140px, -11vw, -220px);
+  display: block;
+}
+
+.CloudBridge__list img.is-flipped {
+  transform: scaleX(-1);
+}
+
+.CloudBridge__layer.-back .CloudBridge__track {
+  animation: komaCloudDriftRight 72s linear infinite;
+}
+
+.CloudBridge__layer.-mid .CloudBridge__track {
+  animation: komaCloudDriftLeft 52s linear infinite;
+}
+
+.CloudBridge__layer.-front .CloudBridge__track {
+  animation: komaCloudDriftRight 38s linear infinite;
+}
+
+@keyframes komaCloudDriftRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes komaCloudDriftLeft {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .CloudBridge__track {
+    animation: none !important;
+  }
+}
+
+.FormatsPin {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.FormatsPin__sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(68px, 8.5vh, 94px) 0 clamp(22px, 3.5vh, 48px);
+  overflow-x: clip;
+}
+
+.FormatsPin__head.header-row {
+  margin-bottom: clamp(18px, 2.8vh, 38px);
+  align-items: center;
+}
+
+.FormatsPin__title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.4rem 2.6rem;
+}
+
+.FormatsPin__head .header {
+  font-size: clamp(3.2rem, 5vh, 6.2rem);
+  margin: 0;
+}
+
+.FormatsPin__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.FormatsPin__counter {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.FormatsPin__arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.FormatsPin__arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-out-expo),
+    opacity 0.25s ease;
+}
+
+.FormatsPin__arrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+.FormatsPin__arrow:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  transform: scale(1.06);
+}
+
+.FormatsPin__arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.FormatsPin__viewport {
+  width: 100%;
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  .FormatsPin__viewport {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 104px,
+      #000 184px,
+      #000 calc(100% - 36px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 104px,
+      #000 184px,
+      #000 calc(100% - 36px),
+      transparent 100%
+    );
+  }
+}
+
+.SummarySection .entries.FormatsPin__track {
+  display: flex;
+  flex-wrap: nowrap;
+  grid-template-columns: none;
+  gap: clamp(18px, 2vw, 28px);
+  width: max-content;
+  padding-left: 1.6rem;
+  padding-right: 1.6rem;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .SummarySection .entries.FormatsPin__track {
+    padding-left: max(20rem, calc((100vw - 1600px) / 2 + 20rem));
+    padding-right: max(20rem, calc((100vw - 1600px) / 2 + 20rem));
+  }
+}
+
+@media (min-width: 1200px) {
+  .SummarySection .entries.FormatsPin__track {
+    padding-left: max(24rem, calc((100vw - 1600px) / 2 + 24rem));
+    padding-right: max(24rem, calc((100vw - 1600px) / 2 + 24rem));
+  }
+}
+
+.FormatsPin__track > .entry {
+  flex: 0 0 min(80vw, 340px);
+  width: min(80vw, 340px);
+}
+
+@media (min-width: 768px) {
+  .FormatsPin__track > .entry {
+    flex: 0 0 clamp(272px, min(25vw, 35vh), 368px);
+    width: clamp(272px, min(25vw, 35vh), 368px);
+  }
+}
+
+.FormatsPin__track .Entry .category {
+  margin-top: clamp(12px, 1.8vh, 20px);
+  font-size: 12px;
+}
+
+.FormatsPin__track .Entry .title {
+  margin-top: 8px;
+  font-size: clamp(17px, 2.1vh, 22px);
+  line-height: 1.26;
+}
+
+.FormatsPin__track .Entry .desc {
+  margin-top: 8px;
+  font-size: clamp(13.5px, 1.65vh, 15.5px);
+  line-height: 1.42;
+}
+
+.FormatsPin__track .Entry .date {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.FormatsPin__progress {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  margin-top: clamp(18px, 2.8vh, 34px);
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.FormatsPin__progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff7a1a 0%, #ffb84d 65%, #ffffff 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .FormatsPin {
+    height: auto !important;
+  }
+
+  .FormatsPin__sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 10rem 0;
+  }
+
+  .FormatsPin__viewport {
+    overflow-x: auto;
+    padding-bottom: 16px;
   }
 }
 
@@ -3004,7 +3365,7 @@ svg {
 }
 
 /* ==========================================================================
-   15. СОВРЕМЕННЫЙ ИНДИКАТОР СКРОЛЛА (.ScrollTopBar + .ScrollHud + Scrollbar)
+   15. ИНДИКАТОР СКРОЛЛА В СТИЛЕ ERA RESIDENCE (.EraScroll + .ScrollTopBar)
    ========================================================================== */
 
 /* Стилизация системного скроллбара для Chrome / Edge / Safari */
@@ -3027,7 +3388,7 @@ svg {
   background: linear-gradient(180deg, #ff7a1a 0%, #ffb84d 100%);
 }
 
-/* 1) Верхняя лазерная линия прогресса чтения страницы */
+/* 1) Верхняя линия прогресса для мобильных и планшетов (< 1024px) */
 .ScrollTopBar {
   position: fixed;
   top: 0;
@@ -3060,260 +3421,291 @@ svg {
   box-shadow: 0 0 16px rgba(255, 184, 77, 0.65);
 }
 
-/* 2) Плавающий интерактивный HUD скролла с радиальным кольцом и главами */
-.ScrollHud {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 120;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 6px 6px 16px;
-  border-radius: 999px;
-  background: rgba(14, 15, 19, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  color: #ffffff;
-  user-select: none;
-  -webkit-user-select: none;
-  transition:
-    background 0.35s var(--ease-out-expo),
-    border-color 0.35s var(--ease-out-expo),
-    box-shadow 0.35s var(--ease-out-expo),
-    transform 0.45s var(--ease-out-expo),
-    opacity 0.35s ease;
+@media (min-width: 1024px) {
+  .ScrollTopBar {
+    display: none;
+  }
 }
 
-.ScrollHud.-on-dark {
-  background: rgba(24, 26, 33, 0.88);
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(255, 122, 26, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+/* 2) Вертикальная рельса Era Residence: логотип KOMA + кольцо DIGITAL COMPANY + шкала 00–100 + SCROLL */
+.EraScroll {
+  display: none;
 }
 
-html.menu-open .ScrollHud,
-html:has(dialog[open]) .ScrollHud {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(16px) scale(0.96);
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .Container:not(.-size-lg) {
+    padding-left: max(10rem, 94px);
+    padding-right: max(10rem, 94px);
+  }
 }
 
-/* Блок глав и быстрых точек перехода */
-.ScrollHud__chapters {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 118px;
+@media (min-width: 1024px) {
+  /* На десктопе роль левого верхнего знака берёт вращающаяся эмблема EraScroll */
+  .Navbar .grid__col.-logo {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .EraScroll {
+    position: fixed;
+    top: 18px;
+    bottom: 22px;
+    left: 10px;
+    width: 74px;
+    z-index: 125;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity 0.35s ease, transform 0.45s var(--ease-out-expo);
+  }
+
+  html.menu-open .EraScroll,
+  html:has(dialog[open]) .EraScroll {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
-.ScrollHud__label-wrap {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+@media (min-width: 1200px) {
+  .EraScroll {
+    top: 22px;
+    bottom: 26px;
+    left: 14px;
+    width: 82px;
+  }
 }
 
-.ScrollHud__index {
-  color: #ffb84d;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
+@media (min-width: 1440px) {
+  .EraScroll {
+    top: 26px;
+    bottom: 30px;
+    left: clamp(20px, 2vw, 44px);
+    width: 92px;
+  }
 }
 
-.ScrollHud__sep {
-  opacity: 0.42;
-}
-
-.ScrollHud__label {
-  color: rgba(255, 255, 255, 0.92);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.ScrollHud__label.-switching {
-  opacity: 0;
-  transform: translateY(-3px);
-}
-
-.ScrollHud__dots {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.ScrollHud__dot {
+/* Верхняя эмблема: логотип KOMA в центре + вращающийся круг DIGITAL COMPANY */
+.EraScroll__emblem {
   position: relative;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  transition:
-    width 0.35s var(--ease-out-expo),
-    background 0.25s ease,
-    transform 0.25s ease;
-}
-
-.ScrollHud__dot::before {
-  content: "";
-  position: absolute;
-  inset: -6px -3px;
-}
-
-.ScrollHud__dot:hover {
-  background: rgba(255, 255, 255, 0.65);
-  transform: scale(1.18);
-}
-
-.ScrollHud__dot.-active {
-  width: 20px;
-  background: linear-gradient(90deg, #ff7a1a 0%, #ffb84d 100%);
-  box-shadow: 0 0 8px rgba(255, 122, 26, 0.55);
-}
-
-/* Радиальная кнопка прогресса (% / вниз / наверх) */
-.ScrollHud__ring-btn {
-  position: relative;
-  width: 42px;
-  height: 42px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   flex-shrink: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
-  transition: background 0.25s ease, transform 0.3s var(--ease-out-expo);
+  pointer-events: auto;
+  transition: transform 0.35s var(--ease-out-expo);
 }
 
-.ScrollHud__ring-btn:hover {
-  background: rgba(255, 122, 26, 0.18);
-  transform: scale(1.05);
-}
-
-.ScrollHud__ring-btn:active {
-  transform: scale(0.95);
-}
-
-.ScrollHud__svg {
+.EraScroll__ring {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg);
+  overflow: visible;
+  will-change: transform;
   pointer-events: none;
 }
 
-.ScrollHud__track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.14);
-  stroke-width: 2.4;
+.EraScroll__ring-text {
+  fill: currentColor;
+  font-family: var(--font-main);
+  font-size: 9.2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.ScrollHud__progress {
-  fill: none;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: 116.24;
-  stroke-dashoffset: 116.24;
-  will-change: stroke-dashoffset;
-}
-
-.ScrollHud__percent {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: #ffffff;
-  transition: opacity 0.22s ease, transform 0.25s var(--ease-out-expo);
-}
-
-.ScrollHud__down,
-.ScrollHud__up {
-  position: absolute;
-  inset: 0;
+.EraScroll__mark {
+  position: relative;
+  z-index: 2;
+  width: 31%;
+  height: 31%;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transform: translateY(4px) scale(0.85);
-  transition: opacity 0.22s ease, transform 0.28s var(--ease-out-expo);
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.EraScroll__mark-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+  filter: invert(1);
+}
+
+.EraScroll__emblem:hover .EraScroll__mark {
+  transform: scale(1.1);
+}
+
+/* Центральная вертикальная шкала прогресса с бегунком 00–100 */
+.EraScroll__bar-wrap {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  color: #ffffff;
   pointer-events: none;
 }
 
-.ScrollHud__down svg,
-.ScrollHud__up svg {
-  width: 16px;
-  height: 16px;
+.EraScroll__bar {
+  --era-progress: 0%;
+  position: relative;
+  width: 44px;
+  height: clamp(150px, 31vh, 268px);
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
 }
 
-/* Состояние на самом верху страницы (приглашение к скроллу вниз) */
-.ScrollHud.-at-top .ScrollHud__percent {
-  opacity: 0;
-  transform: scale(0.8);
+.EraScroll__bar.is-dragging {
+  cursor: grabbing;
 }
 
-.ScrollHud.-at-top .ScrollHud__down {
+.EraScroll__thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--era-progress);
+  z-index: 3;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.EraScroll__count {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  color: currentColor;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.EraScroll__bar:hover .EraScroll__count,
+.EraScroll__bar.is-dragging .EraScroll__count {
+  transform: scale(1.14);
+}
+
+.EraScroll__bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 1px;
+  transform: translateX(-50%);
+  background-color: currentColor;
+  clip-path: inset(0 0 calc(100% - var(--era-progress) + 17px) 0);
+  transition: background-color 0.35s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.EraScroll__bar-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: 1px;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  opacity: 0.28;
+  clip-path: inset(calc(var(--era-progress) + 17px) 0 0 0);
+  pointer-events: none;
+}
+
+/* Нижний вертикальный указатель SCROLL со стрелкой */
+.EraScroll__down {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  pointer-events: auto;
+  transition: opacity 0.35s ease;
+}
+
+.EraScroll__down-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+.EraScroll__down-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 10px;
+  opacity: 0.85;
+  transition: transform 0.45s var(--ease-out-expo), opacity 0.25s ease;
+}
+
+.EraScroll__down-arrow svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.EraScroll.-at-top .EraScroll__down-arrow {
+  animation: eraScrollArrowPulse 2.2s ease-in-out infinite;
+}
+
+.EraScroll.-at-end .EraScroll__down-arrow svg {
+  transform: rotate(180deg);
+}
+
+.EraScroll__down:hover .EraScroll__down-arrow {
   opacity: 1;
-  color: #ffb84d;
-  transform: translateY(0) scale(1);
-  animation: komaScrollCue 2s ease-in-out infinite;
+  transform: translateX(-3px);
 }
 
-/* Состояние при наведении на кольцо (когда уже прокрутили) или в самом низу */
-.ScrollHud:not(.-at-top) .ScrollHud__ring-btn:hover .ScrollHud__percent,
-.ScrollHud.-at-end .ScrollHud__percent {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.85);
+.EraScroll.-at-end .EraScroll__down:hover .EraScroll__down-arrow {
+  transform: translateX(3px);
 }
 
-.ScrollHud:not(.-at-top) .ScrollHud__ring-btn:hover .ScrollHud__up,
-.ScrollHud.-at-end .ScrollHud__up {
-  opacity: 1;
-  color: #ffb84d;
-  transform: translateY(0) scale(1);
+.EraScroll__down-text {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
-@keyframes komaScrollCue {
+@keyframes eraScrollArrowPulse {
   0%, 100% {
-    transform: translateY(-1.5px);
+    transform: translateX(2px);
   }
   50% {
-    transform: translateY(2.5px);
-  }
-}
-
-/* Мобильная адаптация: компактная круглая капсула без перегруза экрана */
-@media (max-width: 767px) {
-  .ScrollHud {
-    right: 14px;
-    bottom: 14px;
-    padding: 5px;
-    gap: 0;
-  }
-
-  .ScrollHud__chapters {
-    display: none;
-  }
-
-  .ScrollHud__ring-btn {
-    width: 44px;
-    height: 44px;
+    transform: translateX(-4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ScrollHud.-at-top .ScrollHud__down {
+  .EraScroll.-at-top .EraScroll__down-arrow {
     animation: none;
   }
 }

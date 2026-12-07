@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#1d1838"/>
+      <stop offset="55%" stop-color="#0b0d16"/>
+      <stop offset="100%" stop-color="#06070c"/>
+    </radialGradient>
+    <radialGradient id="orb4" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#7ef2ff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#8b5cf6" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.05"/>
+    </radialGradient>
+    <linearGradient id="glass4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="accent4" gradientUnits="userSpaceOnUse" x1="280" y1="0" x2="590" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="900" fill="url(#bg4)"/>
+
+  <!-- Ambient rings -->
+  <g opacity="0.45" fill="none" stroke="url(#accent4)">
+    <ellipse cx="450" cy="420" rx="280" ry="120" transform="rotate(-18 450 420)" stroke-width="1.5"/>
+    <ellipse cx="450" cy="420" rx="250" ry="250" stroke-width="1" stroke-dasharray="6 10"/>
+    <ellipse cx="450" cy="420" rx="310" ry="95" transform="rotate(22 450 420)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Studio frame & AI Avatar Hologram -->
+  <rect x="215" y="165" width="470" height="500" rx="38" fill="url(#glass4)" stroke="rgba(126,242,255,0.35)" stroke-width="2"/>
+  <circle cx="450" cy="365" r="145" fill="url(#orb4)" opacity="0.35"/>
+
+  <!-- Stylized AI Digital Speaker Silhouette + Neural Mesh -->
+  <circle cx="450" cy="330" r="68" fill="#12172a" stroke="#7ef2ff" stroke-width="3"/>
+  <path d="M332 515 C340 432 388 408 450 408 C512 408 560 432 568 515 Z" fill="#12172a" stroke="#a855f7" stroke-width="3"/>
+  <path d="M408 324 Q450 302 492 324 M418 348 Q450 366 482 348" fill="none" stroke="#7ef2ff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Voice lip-sync equalizer bar -->
+  <rect x="265" y="548" width="370" height="68" rx="20" fill="#0b0e18" stroke="rgba(168,85,247,0.45)" stroke-width="1.8"/>
+  <g stroke="url(#accent4)" stroke-width="6" stroke-linecap="round">
+    <line x1="305" y1="582" x2="305" y2="572"/>
+    <line x1="329" y1="594" x2="329" y2="560"/>
+    <line x1="353" y1="602" x2="353" y2="552"/>
+    <line x1="377" y1="590" x2="377" y2="564"/>
+    <line x1="401" y1="605" x2="401" y2="549"/>
+    <line x1="425" y1="595" x2="425" y2="559"/>
+    <line x1="449" y1="586" x2="449" y2="568"/>
+    <line x1="473" y1="603" x2="473" y2="551"/>
+    <line x1="497" y1="592" x2="497" y2="562"/>
+    <line x1="521" y1="598" x2="521" y2="556"/>
+    <line x1="545" y1="588" x2="545" y2="566"/>
+    <line x1="569" y1="580" x2="569" y2="574"/>
+  </g>
+  <circle cx="604" cy="582" r="9" fill="#38bdf8"/>
+
+  <!-- Floating REC / 4K badge -->
+  <g transform="translate(575, 200)">
+    <rect width="150" height="52" rx="16" fill="#0d111d" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.6"/>
+    <circle cx="28" cy="26" r="7" fill="#38bdf8"/>
+    <text x="46" y="32" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="800" fill="#e2f8ff">RU / UZ 4K</text>
+  </g>
+
+  <!-- Top pill -->
+  <rect x="44" y="42" width="446" height="56" rx="28" fill="#0b0d15" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.8"/>
+  <circle cx="74" cy="70" r="9" fill="#a855f7"/>
+  <text x="96" y="76" font-family="Manrope, Arial, sans-serif" font-size="17" font-weight="800" fill="#ffffff" letter-spacing="0.6">AI-ВИДЕОАВАТАРЫ • ЦИФРОВОЙ СПИКЕР</text>
+
+  <!-- Bottom glass metric card -->
+  <rect x="44" y="742" width="812" height="116" rx="28" fill="#0b0d15" stroke="rgba(255,255,255,0.65)" stroke-width="1.8"/>
+  <text x="76" y="792" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="800" fill="#7ef2ff">Контент без студийных съёмок</text>
+  <text x="76" y="826" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="500" fill="#b4bcd0">Естественная мимика и голос на русском и узбекском</text>
+  <rect x="610" y="770" width="216" height="60" rx="30" fill="#0e1220" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="718" y="806" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="800" fill="#d8b4fe" text-anchor="middle">AI-Аватар 24/7</text>
+</svg>
